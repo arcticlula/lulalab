@@ -360,12 +360,13 @@ function goToRandomProject() {
   .home-footer
     margin-left: 0
 
-  // bleeds past the 16px page margin to the screen edges, so it is 32px wider than the page.
-  // The two actions stack here, so the shelves stop at half the photo's height to leave the bench clear.
+  // Shown 1.5 times the screen width and cropped at its edges, so the bench isn't tiny:
+  // the 3:2 photo is then as tall as the screen is wide (page + 32px of margins).
+  // The shelves end 22% of the way down it, in the faded top, so the stacked actions stay off the bench.
   .workbench
-    padding-bottom: calc((100% + 32px) / 3)
+    padding-bottom: calc((100% + 32px) * 0.78)
 
   .home-photo
-    left: -16px
-    right: -16px
+    left: calc(-16px - (100% + 32px) / 4)
+    right: calc(-16px - (100% + 32px) / 4)
 </style>
