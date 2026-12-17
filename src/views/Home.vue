@@ -50,8 +50,7 @@
           </div>
           <div class="shelf-actions">
             <button type="button" class="random-btn" @click="goToRandomProject">
-              <n-icon><Shuffle /></n-icon>
-              Pick a Random Project
+              Pick a Random Project <span aria-hidden="true">🎲</span>
             </button>
           </div>
         </section>
@@ -85,7 +84,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { Cafe, Email, Idea, LogoGithub, Shuffle } from '@vicons/carbon';
+import { Cafe, Email, Idea, LogoGithub } from '@vicons/carbon';
 import { projectData, type Project } from '../data/projects';
 import { useFound } from '../composables/useFound';
 import { showNotes } from '../data/notes';

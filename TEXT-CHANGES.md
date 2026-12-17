@@ -11,12 +11,12 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 - *reverted* [page heading (line 24)](src/views/Home.vue#L24): briefly "Lulalab", now back to your own "Welcome!". Nothing to review here.
 - *reverted* [intro, second sentence (line 27)](src/views/Home.vue#L27): briefly "Lately that means taking old consoles and phones apart…", now back to your own "This website is a showcase of my personal projects, from hardware tinkering to full-stack web applications." Nothing to review here.
 - *removed* [intro, coffee sentence (line 32)](src/views/Home.vue#L32): "If something here helped you out or you want to see more content, you can always buy me a coffee ☕" left the intro. The paragraph now ends at "…or check out my CV."
-- *rewrite* [footer, coffee line (line 78)](src/views/Home.vue#L78): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
-- *new* [footer, contact line (line 74)](src/views/Home.vue#L74): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
+- *rewrite* [footer, coffee line (line 77)](src/views/Home.vue#L77): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
+- *new* [footer, contact line (line 73)](src/views/Home.vue#L73): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
 - *rewrite* [favourites heading (line 40)](src/views/Home.vue#L40): "Favourite Projects" → "Some of My Favourite Projects", as you asked on the call. Also renamed in CLAUDE.md.
 - *rewrite* [recent heading (line 47)](src/views/Home.vue#L47): "Recent Projects" → "Most Recent Projects", as you asked on the call. Also renamed in CLAUDE.md.
 - *removed* [link under the shelves (line 51)](src/views/Home.vue#L51): "View all →" (briefly "View all projects") is gone, as you asked on the call: the intro's "projects" link already goes to the list. "Pick a Random Project" is now alone under the shelves, centred.
-- *rewrite* [random button (line 54)](src/views/Home.vue#L54): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
+- *reverted* [random button (line 53)](src/views/Home.vue#L53): briefly had a shuffle icon instead of the dice, now back to your own "Pick a Random Project 🎲". Nothing to review here.
 
 ### [App.vue](src/App.vue)
 
