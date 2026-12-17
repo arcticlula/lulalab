@@ -58,10 +58,12 @@ const failedAvif = ref(false);
   text-decoration: none
   transition: border-color 0.3s ease-out
 
-// the picture rests a little dimmed and powers up on hover or focus, like a screen coming on
+// the picture rests a little dimmed and powers up on hover or focus, like a screen coming on.
+// Only where there is hover: on a touch screen it would never light up.
 .card-media img, .card-media video
-  filter: brightness(0.82) saturate(0.85)
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease-out
+  @media (hover: hover)
+    filter: brightness(0.82) saturate(0.85)
 
 .project-card:focus-visible
   outline: 2px solid var(--semi-title)

@@ -328,9 +328,19 @@ function goToRandomProject() {
   .home-photo
     margin-top: 64px
 
+// touch: 44px to hit for the two actions under the shelves
+@media (pointer: coarse)
+  .view-all-link, .random-btn
+    min-height: 44px
+
+// the site's phone base is 12px; the home page reads at 14px, and the intro at 15px
 @media (max-width: 639px)
   .home
     padding: 16px 0
+    font-size: 14px
+
+  .intro .n-p
+    font-size: 15px
 
   .shelf
     margin-top: 48px

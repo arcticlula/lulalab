@@ -265,6 +265,7 @@ function handleSkiparoo() {
 
 // 32px to hit, with the 14px icon in the middle
 .theme-button
+  align-self: center
   display: inline-flex
   align-items: center
   justify-content: center
@@ -282,6 +283,15 @@ function handleSkiparoo() {
   &:hover
     background: rgba(255, 255, 255, 0.08)
 
+// touch: 44px to hit, with the same text and icon
+@media (pointer: coarse)
+  .nav-link
+    min-height: 44px
+  .theme-button
+    width: 44px
+    height: 44px
+    margin-left: -14px
+
 @media (max-width: 800px)
   .body
     margin: 8px 16px
@@ -291,6 +301,11 @@ function handleSkiparoo() {
   .header-extras
     right: 16px
     font-size: 16px
+
+// four links and the colour button still fit on one line at 320px
+@media (max-width: 380px)
+  .header
+    --nav-gap: 14px
 
 // Too narrow to sit beside the centred nav, so it takes its own row under it, at the right
 @media (max-width: 500px)
