@@ -29,6 +29,7 @@
     <n-p class="squid-semi-title">Links</n-p>
     <n-ul>
       <n-li>Build notes and details are on the <n-a href="https://hackaday.io/project/203886-dumbledoor" target="_blank">[Hackaday]</n-a> page.</n-li>
+      <n-li><n-a href="https://github.com/arcticlula/dumbledoor" target="_blank">[GitHub Repository]</n-a></n-li>
     </n-ul>
   </ProjectTemplate>
 </template>

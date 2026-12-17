@@ -24,6 +24,10 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 - *rewrite* [Goalie Rotation Timer, status (line 178)](src/data/projects.ts#L178): "Prototype" → "Proof of Concept", a new status, as you asked on the call.
 - *rewrite* [Foosball Goal Counter, status (line 188)](src/data/projects.ts#L188): "Prototype" → "Proof of Concept", as you asked on the call.
 
+### [DumbLeDoor.vue](src/views/projects/DumbLeDoor.vue)
+
+- *new* [Links, GitHub link (line 32)](src/views/projects/DumbLeDoor.vue#L32): "[GitHub Repository]", linking to github.com/arcticlula/dumbledoor, as you asked on the call.
+
 ### [App.vue](src/App.vue)
 
 - *new* [colour button, screen-reader label and tooltip (line 40)](src/App.vue#L40): "Change the accent colour". The button was an unlabeled icon.
