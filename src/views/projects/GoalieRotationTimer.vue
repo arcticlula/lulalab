@@ -50,7 +50,7 @@ import ProjectTemplate from '../../components/ProjectTemplate.vue';
 import { IMedia, ICascadeCategory } from '../../models/media';
 
 const media = ref<IMedia[]>([
-  { type: 'video', src: 'goalie-rotation-timer/videos/PXL_20240112_004200338.mp4', description: 'demo of the prototype at work' },
+  { type: 'video', src: 'goalie-rotation-timer/videos/PXL_20240112_004200338.mp4', description: 'demo of the prototype at work - shame we can\'t hear it' },
   { type: 'image', src: 'goalie-rotation-timer/images/PXL_20231219_231824476.jpg', description: 'some breadboard prototyping before freestyling a build' },
   { type: 'image', src: 'goalie-rotation-timer/images/PXL_20231227_210425440.jpg', description: 'esp32 on the bottom, battery charging module on the side and protoboard above' },
   { type: 'image', src: 'goalie-rotation-timer/images/side.jpg', description: 'buttons + battery level circuit (mosfet is toggled by gpio and voltage divider value is read by the ADC)' },
@@ -67,8 +67,14 @@ const media = ref<IMedia[]>([
 ]);
 
 const models = ref<ICascadeCategory[]>([
-  { key: 'grt-pcb-v1', label: 'PCB v1.0', src: 'goalie-rotation-timer/models/pcb/Goalie-Rotation-Timer-v1.0.glb' },
-  { key: 'grt-pcb-v2', label: 'PCB v2.0', src: 'goalie-rotation-timer/models/pcb/Goalie-Rotation-Timer-v2.0.glb' },
+  {
+    key: 'grt-pcb',
+    label: 'PCB',
+    children: [
+      { key: 'grt-pcb-v1', label: '1.0', src: 'goalie-rotation-timer/models/pcb/Goalie-Rotation-Timer-v1.0.glb' },
+      { key: 'grt-pcb-v2', label: '2.0', src: 'goalie-rotation-timer/models/pcb/Goalie-Rotation-Timer-v2.0.glb' }
+    ]
+  }
 ]);
 </script>
 

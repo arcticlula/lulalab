@@ -1,6 +1,7 @@
 <template>
-  <div ref="container" class="log-loader-container">
-    <Transition name="fade">
+  <div ref="container" class="log-loader-container" :style="{ minHeight: reserved ? reserved + 'px' : undefined }">
+    <!-- out-in, so the placeholder and the log are never both in the page during the fade -->
+    <Transition name="fade" mode="out-in">
       <div v-if="isLoaded && isVisible" class="component-wrapper">
         <component :is="dynamicComponent" />
       </div>
@@ -33,23 +34,35 @@ const dynamicComponent = shallowRef<any>(null);
 const loadComponent = () => {
   if (isLoaded.value) return;
   
-  // Dynamic import with Vite glob-like support
-  // The path must be relative to this component or absolute from src
-  dynamicComponent.value = defineAsyncComponent(() => 
+  // the import path must be relative to this component or absolute from src
+  dynamicComponent.value = defineAsyncComponent(() =>
     import(`../views/logs/${props.log.componentName}.vue`)
   );
   isLoaded.value = true;
 };
 
+// the entry's height when it unloaded, held so that an entry above the reader doesn't
+// shrink the page under them
+const reserved = ref(0);
+
 const unloadComponent = () => {
-  // Completely unload to free memory
+  reserved.value = container.value?.offsetHeight ?? 0;
   dynamicComponent.value = null;
   isLoaded.value = false;
+};
+
+// a new width reflows every entry, so a held height no longer fits
+let width = window.innerWidth;
+const onResize = () => {
+  if (window.innerWidth === width) return;
+  width = window.innerWidth;
+  reserved.value = 0;
 };
 
 let observer: IntersectionObserver | null = null;
 
 onMounted(() => {
+  window.addEventListener('resize', onResize);
   observer = new IntersectionObserver((entries) => {
     const entry = entries[0];
     if (entry.isIntersecting) {
@@ -57,7 +70,6 @@ onMounted(() => {
       loadComponent();
     } else {
       isVisible.value = false;
-      // Deload if it's far enough away
       unloadComponent();
     }
   }, {
@@ -72,6 +84,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   observer?.disconnect();
+  window.removeEventListener('resize', onResize);
 });
 </script>
 

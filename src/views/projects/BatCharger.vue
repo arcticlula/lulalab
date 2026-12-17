@@ -35,7 +35,6 @@
     <n-ul>
       <!-- <n-li><n-a href="toDo.com" target="_blank">[GitHub Repository]</n-a></n-li> -->
       <n-li><n-a href="bat-charger/info/Bujqm.png" target="_blank" rel="noopener noreferrer">Reference #1</n-a></n-li>
-      <n-li><n-a href="https://oshwlab.com/catech75/TP4056FLEXADV_v2_10-1636385dbe504ca9a2cfd3a7722e5bc7" target="_blank" rel="noopener noreferrer">Reference #2</n-a></n-li>
     </n-ul>
   </ProjectTemplate>
 </template>

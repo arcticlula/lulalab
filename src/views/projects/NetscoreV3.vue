@@ -34,7 +34,7 @@
 
     <n-p class="squid-semi-title">Scoreboard Simulation</n-p>
     <n-p>Press the buttons in the remotes to navigate and hold to enter the menus. This is the V2 simulator - the display feature set didn't change in V3.</n-p>
-    <LazyIframe src="netscore-v2/component/index.html" class="netscore-iframe" scrolling="no" />
+    <LazyIframe src="netscore-v2/component/index.html" class="netscore-iframe" scrolling="no" fit-content />
 
     <n-p class="squid-semi-title">Key Features</n-p>
     <n-ul>
@@ -54,7 +54,7 @@
       <n-li>Slot Muxing: <span class="squid-text-alt">2x 74LVC1G3157 - one selects which slot the chain feeds so a single board works in either, the other returns GSSOUT to the MCU</span></n-li>
       <n-li>Timekeeping: <span class="squid-text-alt">DS3231MZ RTC + coin cell backup, with its 32kHz output feeding the ESP32's external RTC reference</span></n-li>
       <n-li>Power: <span class="squid-text-alt">1S Li-ion, TP4056 charger + FS312MH protection + XC6220B331MR 3.3V/1A LDO, soft power latch and two software switched rails</span></n-li>
-      <n-li>Control: <span class="squid-text-alt">Rotary encoder w/ push switch</span></n-li>
+      <n-li>Control: <span class="squid-text-alt">SIQ-02FVS-3 - Rotary encoder w/ push switch</span></n-li>
       <n-li>Programming: <span class="squid-text-alt">C/C++ (ESP-IDF)</span></n-li>
     </n-ul>
 
@@ -68,16 +68,11 @@
     -->
 
     <n-p class="squid-semi-title">Challenges &amp; Lessons Learned</n-p>
-    <n-p>The board has been ordered so it's a matter of time till this gets filled up, hopefully with nothing major.    </n-p><!-- 
-      Getting the audio right has been the most difficult part, for a component apparently so simple. This time I'll be trying to output a 1-bit stream from the ESP32-S3's 
-      sigma-delta modulator paired with a 2nd order RC filter to try and recreate an analog signal.
-      This way I'll have more control over the amplitude and waveform of the signal and hopefully drive it loud or quiet with the same clarity.  
-    </n-p>
     <n-p>
-      The other lesson was that V2 had used literally every I/O on the module, so V3 couldn't add anything - it could only trade. Dropping the dot correction chain bought 
-      back 1 pins and the old double buzzer differential pair (4 pins) now only needs the one (at the expense of having to drive both buzzers with the same waveform). 
-      So the new 4 pins that were freed were used for the debug UART (RX), the GSSOUT from the TLC5951 feeds back into the MCU and 2 extra GPIO were broken out in the board.
-    </n-p>-->
+      V2 had used literally every I/O on the module, so V3 couldn't add anything - it could only trade. Dropping the dot correction chain bought 
+      back 1 pin and the old double buzzer differential pair (4 pins) now only needs the one (at the expense of having to drive both buzzers with the same waveform). 
+      So the 4 pins that were freed were used for the debug UART (RX), the GSSOUT from the TLC5951 feeding back into the MCU and 2 extra GPIO broken out on the board.
+    </n-p>
 
     <n-p class="squid-semi-title">Links</n-p>
     <n-ul>
@@ -95,9 +90,14 @@ import { ref } from 'vue';
 
 import LazyIframe from '../../components/LazyIframe.vue';
 import ProjectTemplate from '../../components/ProjectTemplate.vue';
+import { netscorePcbModels, netscoreV3Assembly } from '../../data/netscore';
 import { IMedia, ICascadeCategory } from '../../models/media';
 
 const media = ref<IMedia[]>([
+  { type: 'image', src: 'netscore-v3/images/IMG-20261008-WA0024.jpg', description: "assembled in the net - i swear it looks bigger in real life but it is also meant to be portable!" },
+  { type: 'image', src: 'netscore-v3/images/fpc.jpg', description: "now the inter-board connection is made with a FPC cable - you can't imagine how much pain this saves me" },
+  { type: 'image', src: 'netscore-v3/images/PXL_20260925_003210407.jpg', description: "main board on the soldering jig - don't mind the chaos, in the process of building this desk-fan too" },
+  { type: 'image', src: 'netscore-v3/images/S2026-09-03041653.jpg', description: "this time I'm modeling the enclosure with the main board and display board imported - makes it much easier" },
   { type: 'image', src: 'netscore-v3/images/pcbs/main-board-front.png', description: "main board front - moved the esp32 to the front and redid the buzzer circuit" },
   { type: 'image', src: 'netscore-v3/images/pcbs/main-board-back.png', description: "main board back - the two new FPC display slots solves the interboard connection rigidy of v2" },
   { type: 'image', src: 'netscore-v3/images/schematics/main-board-schematic.jpg', description: "main board schematic" },
@@ -109,24 +109,163 @@ const media = ref<IMedia[]>([
 
 const models = ref<ICascadeCategory[]>([
   {
-    key: 'ns3-pcb',
-    label: 'PCB',
+    key: 'ns3-assembly',
+    label: 'Assembly',
+    children: [
+      netscoreV3Assembly()
+    ]
+  },
+  netscorePcbModels(3),
+  {
+    key: 'ns3-inner',
+    label: 'Inner Structure',
     children: [
       {
-        key: 'ns3-main-board',
-        label: 'Main Board',
+        key: 'ns3-inner-body',
+        label: 'Body',
         children: [
-          { key: 'ns3-main-board-v3.0', label: '3.0', src: 'netscore-v3/models/pcb/main-board-v3.0.glb', bareSrc: 'netscore-v3/models/pcb/main-board-v3.0-bare.glb'}
+          { key: 'ns3-inner-body-v1.0', label: '1.0', src: 'netscore-v3/models/inner/inner-body-v1.0.stl', colorHex: '0xFAB601'},
+          { key: 'ns3-inner-body-v2.0', label: '2.0', src: 'netscore-v3/models/inner/inner-body-v2.0.stl', colorHex: '0xFAB601'},
+          { key: 'ns3-inner-body-v2.1', label: '2.1', src: 'netscore-v3/models/inner/inner-body-v2.1.stl', colorHex: '0xFAB601'},
+          { key: 'ns3-inner-body-v2.2', label: '2.2', src: 'netscore-v3/models/inner/inner-body-v2.2.stl', colorHex: '0xFAB601'},
+          { key: 'ns3-inner-body-v2.3', label: '2.3', src: 'netscore-v3/models/inner/inner-body-v2.3.stl', colorHex: '0xFAB601'},
+          { key: 'ns3-inner-body-v2.4', label: '2.4', src: 'netscore-v3/models/inner/inner-body-v2.4.stl', colorHex: '0xFAB601'}
         ]
       },
       {
-        key: 'ns3-big-display-board',
-        label: 'Display Board Big',
+        key: 'ns3-inner-cell-holder',
+        label: 'Cell Holder',
         children: [
-          { key: 'ns3-big-display-board-v3.0', label: '3.0', src: 'netscore-v3/models/pcb/display-board-big-v3.0.glb', bareSrc: 'netscore-v3/models/pcb/display-board-big-v3.0-bare.glb'}
+          { key: 'ns3-inner-cell-holder-v1.0', label: '1.0', src: 'netscore-v3/models/inner/inner-body-cell-holder-v1.0.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-inner-cell-holder-v2.0', label: '2.0', src: 'netscore-v3/models/inner/inner-body-cell-holder-v2.0.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-inner-cell-holder-v2.1', label: '2.1', src: 'netscore-v3/models/inner/inner-body-cell-holder-v2.1.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-inner-cell-holder-v2.2', label: '2.2', src: 'netscore-v3/models/inner/inner-body-cell-holder-v2.2.stl', colorHex: '0x83BC68'}
         ]
       },
-      { key: 'ns3-display-board-adapter', label: 'Display Board Adapter', src: 'netscore-v3/models/pcb/old-display-board-adapter.glb', bareSrc: 'netscore-v3/models/pcb/old-display-board-adapter-bare.glb'}
+      {
+        key: 'ns3-inner-speaker',
+        label: 'Speaker Holder',
+        children: [
+          { key: 'ns3-inner-speaker-v1.21', label: '1.21', src: 'netscore-v3/models/inner/inner-speaker-left-v1.21.stl',
+            leftSrc: 'netscore-v3/models/inner/inner-speaker-left-v1.21.stl',
+            rightSrc: 'netscore-v3/models/inner/inner-speaker-right-v1.21.stl', colorHex: '0xbcd8ec'}        
+        ]
+      },
+      {
+        key: 'ns3-inner-speaker-scroll',
+        label: 'Speaker Holder w/Scroll',
+        children: [
+          { key: 'ns3-inner-speaker-scroll-v1.0', label: '1.0', src: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.0.stl',
+            leftSrc: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.0.stl',
+            rightSrc: 'netscore-v3/models/inner/inner-speaker-right-scroll-v1.0.stl', colorHex: '0xbcd8ec'},
+          { key: 'ns3-inner-speaker-scroll-v1.1', label: '1.1', src: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.1.stl',
+            leftSrc: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.1.stl',
+            rightSrc: 'netscore-v3/models/inner/inner-speaker-right-scroll-v1.1.stl', colorHex: '0xbcd8ec'},
+          { key: 'ns3-inner-speaker-scroll-v1.2', label: '1.2', src: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.2.stl',
+            leftSrc: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.2.stl',
+            rightSrc: 'netscore-v3/models/inner/inner-speaker-right-scroll-v1.2.stl', colorHex: '0xbcd8ec'},
+          { key: 'ns3-inner-speaker-scroll-v1.21', label: '1.21', src: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.21.stl',
+            leftSrc: 'netscore-v3/models/inner/inner-speaker-left-scroll-v1.21.stl',
+            rightSrc: 'netscore-v3/models/inner/inner-speaker-right-scroll-v1.21.stl', colorHex: '0xbcd8ec'}
+        ]
+      },
+      {
+        key: 'ns3-inner-button-spacer',
+        label: 'Button Spacer',
+        children: [
+          { key: 'ns3-inner-button-spacer-v1.0', label: '1.0', src: 'netscore-v3/models/inner/inner-button-spacer-v1.0.stl', colorHex: '0xf9e1a8'},
+          { key: 'ns3-inner-button-spacer-v1.1', label: '1.1', src: 'netscore-v3/models/inner/inner-button-spacer-v1.1.stl', colorHex: '0xf9e1a8'},
+          { key: 'ns3-inner-button-spacer-v1.1.1', label: '1.1.1', src: 'netscore-v3/models/inner/inner-button-spacer-v1.1.1.stl', colorHex: '0xf9e1a8'}
+        ]
+      },
+      {
+        key: 'ns3-inner-back-plate',
+        label: 'Back Plate',
+        children: [
+          { key: 'ns3-inner-back-plate-v1.0', label: '1.0', src: 'netscore-v3/models/inner/back-plate-v1.0.stl', colorHex: '0xFAB601'},
+          { key: 'ns3-inner-back-plate-v1.1', label: '1.1', src: 'netscore-v3/models/inner/back-plate-v1.1.stl', colorHex: '0xFAB601'}
+        ]
+      }
+    ]
+  },
+  {
+    key: 'ns3-outer',
+    label: 'Outer Shell',
+    children: [
+      {
+        key: 'ns3-outer-top',
+        label: 'Top',
+        children: [
+          { key: 'ns3-outer-top-v1.0', label: '1.0', src: 'netscore-v3/models/outer/outer-top-v1.0.stl', colorHex: '0xff7f00'},
+          { key: 'ns3-outer-top-v1.1', label: '1.1', src: 'netscore-v3/models/outer/outer-top-v1.1.stl', colorHex: '0xff7f00'},
+          {
+            key: 'ns3-outer-top-v1.2',
+            label: '1.2',
+            isGroup: true,
+            children: [
+              { key: 'ns3-outer-top-v1.2', label: 'Top', src: 'netscore-v3/models/outer/outer-top-v1.2.stl',
+                colorHex: '0xff7f00', explodeOffset: { x: 0, y: 0, z: 0 }},
+              { key: 'ns3-outer-top-v1.2-anchors-out', label: 'Anchors Out', src: 'netscore-v3/models/outer/outer-top-anchors-out-v1.0.stl',
+                colorHex: '0xd6e5bd', explodeOffset: { x: 0, y: 0, z: 10 }},
+              { key: 'ns3-outer-top-v1.2-anchors-in', label: 'Anchors In', src: 'netscore-v3/models/outer/outer-top-anchors-in-v1.0.stl',
+                colorHex: '0xd6e5bd', explodeOffset: { x: 0, y: 0, z: -10 }}
+            ]
+          }
+        ]
+      },
+      {
+        key: 'ns3-outer-bottom',
+        label: 'Bottom',
+        children: [
+          { key: 'ns3-outer-bottom-v1.0', label: '1.0', src: 'netscore-v3/models/outer/outer-bottom-v1.0.stl', colorHex: '0xff7f00'},
+          { key: 'ns3-outer-bottom-v1.1', label: '1.1', src: 'netscore-v3/models/outer/outer-bottom-v1.1.stl', colorHex: '0xff7f00'}
+        ]
+      },
+      {
+        key: 'ns3-addon-volley',
+        label: 'Volley Attachment',
+        children: [
+          { key: 'ns3-addon-volley-v1.0', label: '1.0', src: 'netscore-v3/models/attachments/addon-volley-left-v1.0.stl',
+            leftSrc: 'netscore-v3/models/attachments/addon-volley-left-v1.0.stl',
+            rightSrc: 'netscore-v3/models/attachments/addon-volley-right-v1.0.stl', colorHex: '0xffff00'},
+          { key: 'ns3-addon-volley-v1.1', label: '1.1', src: 'netscore-v3/models/attachments/addon-volley-left-v1.1.stl',
+            leftSrc: 'netscore-v3/models/attachments/addon-volley-left-v1.1.stl',
+            rightSrc: 'netscore-v3/models/attachments/addon-volley-right-v1.1.stl', colorHex: '0xffff00'}
+        ]
+      }
+    ]
+  },
+  {
+    key: 'ns3-jig',
+    label: 'Jigs',
+    children: [
+      {
+        key: 'ns3-jig-7seg',
+        label: '7-Segment Jig',
+        children: [
+          { key: 'ns3-jig-7seg-v1.0', label: '1.0', src: 'netscore-v3/models/jig/jig-display-board-big-7seg-v1.0.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-jig-7seg-v1.1', label: '1.1', src: 'netscore-v3/models/jig/jig-display-board-big-7seg-v1.1.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-jig-7seg-v1.2', label: '1.2', src: 'netscore-v3/models/jig/jig-display-board-big-7seg-v1.2.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-jig-7seg-v1.3', label: '1.3', src: 'netscore-v3/models/jig/jig-display-board-big-7seg-v1.3.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-jig-7seg-v1.4', label: '1.4', src: 'netscore-v3/models/jig/jig-display-board-big-7seg-v1.4.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-jig-7seg-v1.5', label: '1.5', src: 'netscore-v3/models/jig/jig-display-board-big-7seg-v1.5.stl', colorHex: '0x83BC68'},
+          { key: 'ns3-jig-7seg-v1.6', label: '1.6', src: 'netscore-v3/models/jig/jig-display-board-big-7seg-v1.6.stl', colorHex: '0x83BC68'}
+        ]
+      },
+      {
+        key: 'ns3-jig-led',
+        label: 'Indicator LED Jig',
+        children: [
+          { key: 'ns3-jig-led-v1.0', label: '1.0', src: 'netscore-v3/models/jig/jig-display-board-big-led-v1.0.stl', colorHex: '0xFAB601'}
+        ]
+      },
+      {
+        key: 'ns3-jig-stand',
+        label: 'Main Board Stand',
+        children: [
+          { key: 'ns3-jig-stand-v1.0', label: '1.0', src: 'netscore-v3/models/jig/stand-main-board-v1.0.stl', colorHex: '0xbcd8ec'}
+        ]
+      }
     ]
   }
 ]);
@@ -135,6 +274,7 @@ const models = ref<ICascadeCategory[]>([
 <style scoped lang="sass">
 .netscore-iframe
   width: 100%
+  // placeholder until the simulator loads and fit-content takes over
   height: 690px
   border: none
   margin-top: 16px

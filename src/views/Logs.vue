@@ -13,7 +13,7 @@
         />
       </div>
       
-      <div class="tree-content">
+      <div ref="feed" class="tree-content">
         <div 
           v-for="log in filteredLogs" 
           :key="log.name" 
@@ -31,18 +31,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { logData } from '../data/logs';
 import LogLoader from '../components/LogLoader.vue';
 
-const selectedKeys = ref<string[]>([]);
+const route = useRoute();
+const feed = ref<HTMLElement | null>(null);
+
+// a '#log-<routeName>' link starts with that entry selected
+const linkedLog = route.hash.replace('#log-', '');
+const selectedKeys = ref<string[]>(linkedLog ? [linkedLog] : []);
+const visibleLogs = logData.filter(l => !l.hidden);
 
 const treeData = computed(() => {
-  const years = [...new Set(logData.map(l => l.date.split('-')[0]))].sort((a, b) => b.localeCompare(a));
+  const years = [...new Set(visibleLogs.map(l => l.date.split('-')[0]))].sort((a, b) => b.localeCompare(a));
   return years.map(year => ({
     label: year,
     key: year,
-    children: logData
+    children: visibleLogs
       .filter(l => l.date.startsWith(year))
       .map(l => ({
         label: l.name,
@@ -52,19 +59,62 @@ const treeData = computed(() => {
 });
 
 const filteredLogs = computed(() => {
-  return logData; // Always show all logs for a "feed" feel
+  return visibleLogs; // Always show every visible log for a "feed" feel
 });
+
+// the entries above a log grow as they load in, so a jump to it is re-aimed every time
+// the feed changes height, until the reader scrolls themselves or the page settles
+const PIN_MS = 5000;
+// the same gap the router leaves above a '#log-' target
+const PIN_OFFSET = 24;
+let unpin: (() => void) | null = null;
+
+function scrollToLog(key: string, behavior: ScrollBehavior) {
+  unpin?.();
+  const el = document.getElementById('log-' + key);
+  const content = feed.value;
+  if (!el || !content) return;
+  const align = (how: ScrollBehavior) =>
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - PIN_OFFSET, behavior: how });
+  align(behavior);
+
+  let height = content.offsetHeight;
+  const resize = new ResizeObserver(() => {
+    if (content.offsetHeight === height) return;
+    height = content.offsetHeight;
+    align('auto');
+  });
+  resize.observe(content);
+
+  const inputs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  const stop = () => {
+    resize.disconnect();
+    clearTimeout(timer);
+    inputs.forEach(type => window.removeEventListener(type, stop));
+    unpin = null;
+  };
+  const timer = setTimeout(stop, PIN_MS);
+  inputs.forEach(type => window.addEventListener(type, stop, { passive: true }));
+  unpin = stop;
+}
 
 function handleTreeSelect(keys: string[]) {
   selectedKeys.value = keys;
-  const key = keys[0];
-  if (key) {
-    const el = document.getElementById('log-' + key);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
+  if (keys[0]) scrollToLog(keys[0], 'smooth');
 }
+
+onMounted(() => {
+  if (linkedLog) scrollToLog(linkedLog, 'auto');
+});
+
+// a link from one log to another stays on this page
+watch(() => route.hash, (hash) => {
+  if (!hash.startsWith('#log-')) return;
+  selectedKeys.value = [hash.slice(5)];
+  scrollToLog(hash.slice(5), 'smooth');
+});
+
+onBeforeUnmount(() => unpin?.());
 </script>
 
 <style scoped lang="sass">

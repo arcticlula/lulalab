@@ -1,5 +1,5 @@
 <template>
-  <LogTemplate id="walkman-battery-replacement" :models="models">
+  <LogTemplate id="walkman-battery-replacement">
     <n-p class="squid-semi-title">The Story</n-p>
     <n-p>
       Since I somehow accumulated dozens of reclaimed vape cells (my own and the ones people kept giving me), 
@@ -41,17 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import LogTemplate from '../../components/LogTemplate.vue';
-import { ICascadeCategory } from '../../models/media';
-
-const models = ref<ICascadeCategory[]>([
-  {
-    key: 'bc-pcb-v1.0',
-    label: 'PCB v1.0',
-    src: 'bat-charger/models/pcb/bat-charger-v1.0.glb'
-  }
-]);
 </script>
 
 <style scoped lang="sass">

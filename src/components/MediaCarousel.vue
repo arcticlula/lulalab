@@ -7,19 +7,18 @@
             <n-image
               v-if="item.type === 'image'"
               class="carousel-media"
-              :src="failedImageAvif.has(item.src) ? item.src : getImageSrc(item)"
+              :src="reached.has(index) ? getImageSrc(item) : undefined"
+              :preview-src="getImageSrc(item)"
               :alt="item?.description || 'no description here blind person, sorry'"
               object-fit="contain"
-              :lazy="isDeferred(index)"
               @error="onImageFail(item)"
             />
             <template v-else-if="item.type === 'video'">
               <img
                 v-if="!failedVideoAvif.has(item.src)"
                 class="carousel-avif"
-                :src="getVideoAvif(item)"
+                :src="reached.has(index) ? getVideoAvif(item) : undefined"
                 :alt="item?.description || 'video (avif) placeholder'"
-                :loading="isDeferred(index) ? 'lazy' : 'eager'"
                 @error="onVideoAvifFail(item)"
               />
               <video
@@ -51,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useMobileDetection } from '../composables/useMobileDetection';
 import { IMedia } from '../models/media';
 import { useAvif } from '../composables/useAvif';
@@ -61,23 +60,24 @@ const { isMobile } = useMobileDetection();
 
 const props = defineProps<{ media: IMedia[] }>();
 
-// The carousel keeps every slide in the DOM, so without this a 14 image project
-// fires 14 full size requests on mount. Only the current slide and its two
-// neighbours load eagerly; flipping lazy back off resumes a deferred fetch, so
-// the next slide is already in flight by the time you reach it.
-function isDeferred(index: number) {
+// every slide stays in the DOM, so a slide only gets its src once it or a neighbour is shown -
+// n-image's own `lazy` can't be used: a slide that mounts lazy never emits @error, so a missing AVIF never falls back
+const reached = ref<Set<number>>(new Set());
+watch(selectedIndex, (current) => {
   const total = props.media.length;
-  const raw = Math.abs(index - selectedIndex.value);
-  const distance = Math.min(raw, total - raw); // the carousel wraps around
-  return distance > 1;
-}
+  if (!total) return;
+  const s = new Set(reached.value);
+  // the carousel wraps around, so the last slide neighbours the first
+  [current - 1, current, current + 1].forEach(i => s.add((i + total) % total));
+  reached.value = s;
+}, { immediate: true });
 
 const { deriveAvifPath, getPreferredImage } = useAvif();
 const failedVideoAvif = ref<Set<string>>(new Set());
 const failedImageAvif = ref<Set<string>>(new Set());
 
 function getImageSrc(item: IMedia) {
-  if (item.type !== 'image') return item.src;
+  if (item.type !== 'image' || failedImageAvif.value.has(item.src)) return item.src;
   return getPreferredImage(item.src);
 }
 
@@ -108,7 +108,6 @@ function onImageFail(item: IMedia) {
   flex-direction: column
 
 .carousel
-  max-width: 800px
   height: 400px
   background-color: #000
   :deep(.n-carousel__arrow-group)

@@ -16,7 +16,7 @@
     
     <n-p class="squid-semi-title">Scoreboard Simulation</n-p>
     <n-p>Press the buttons in the remotes to navigate and hold to enter the menus.</n-p>
-    <LazyIframe src="netscore-v2/component/index.html" class="netscore-iframe" scrolling="no" />
+    <LazyIframe src="netscore-v2/component/index.html" class="netscore-iframe" scrolling="no" fit-content />
     
     <n-p class="squid-semi-title">Key Features</n-p>
     <n-ul>
@@ -77,6 +77,7 @@ import { ref } from 'vue';
 
 import LazyIframe from '../../components/LazyIframe.vue';
 import ProjectTemplate from '../../components/ProjectTemplate.vue';
+import { netscorePcbModels } from '../../data/netscore';
 import { IMedia, ICascadeCategory } from '../../models/media';
 
 const media = ref<IMedia[]>([
@@ -95,77 +96,60 @@ const media = ref<IMedia[]>([
 
   const models = ref<ICascadeCategory[]>([
     {
-      key: 'ns-pcb',
-      label: 'PCB',
-      children: [
-        {
-          key: 'ns-display-board',
-          label: 'Display Board',
-          children: [
-            { key: 'ns-display-board-v1.0', label: '1.0', src: 'netscore-v2/models/pcb/display-board-v1.0.glb', bareSrc: 'netscore-v2/models/pcb/display-board-v1.0-bare.glb'}
-          ]
-        },
-        {
-          key: 'ns-big-display-board',
-          label: 'Display Board Big',
-          children: [
-            { key: 'ns-big-display-board-v1.0', label: '1.0', src: 'netscore-v2/models/pcb/display-board-big-v1.0.glb', bareSrc: 'netscore-v2/models/pcb/display-board-big-v1.0-bare.glb'}
-          ]
-        },
-        {
-          key: 'ns-main-board',
-          label: 'Main Board',
-          children: [
-            { key: 'ns-main-board-v1.0', label: '1.0', src: 'netscore-v2/models/pcb/main-board-v1.0.glb', bareSrc: 'netscore-v2/models/pcb/main-board-v1.0-bare.glb'}
-          ]
-        },
-        {
-          key: 'ns-adapter-board',
-          label: 'Display Big Adapter Board',
-          children: [
-            { key: 'ns-adapter-board-v1.0', label: '1.0', src: 'netscore-v2/models/pcb/display-board-big-adaptor.glb'}
-          ]
-        }
-      ]
-    },
-    {
       key: 'ns-assembly',
       label: 'Assembly',
       children: [
-        /*{
-          key: 'ns-assembly-v1.5',
-          label: 'v1.0 Big',
-          children: [
-            {
-              key: 'ns-v1.5',
-              label: 'Full Assembly',
-              isGroup: true,
-              children: [
-                { key: 'ns-handle-v1.5', label: 'Handle', src: 'netscore/models/assembly/v1.5/assembly-handle-v1.5.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 20}},
-                { key: 'ns-button-v1.5', label: 'Button', src: 'netscore/models/assembly/v1.5/assembly-btn-v1.5.stl', colorHex: '0xd6e5bd', explodeOffset: {x: 0, y: 0, z: 15}},
-                { key: 'ns-bottom-v1.5', label: 'Bottom', src: 'netscore/models/assembly/v1.5/assembly-bottom-v1.5.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: -15}},
-                { key: 'ns-body-v1.5', label: 'Body', src: 'netscore/models/assembly/v1.5/assembly-inner-body-v1.5.stl', colorHex: '0xbcd8ec', explodeOffset: {x: 0, y: 0, z: 0}},
-                { key: 'ns-body-spacer-v1.5', label: 'Body spacer', src: 'netscore/models/assembly/v1.5/assembly-inner-body-spacer-v1.5.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 3}},
-                { key: 'ns-top-v1.5', label: 'Top', src: 'netscore/models/assembly/v1.5/assembly-top-v1.5.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: 10}}
-              ]
-            }
-          ]
-        },*/
         {
-          key: 'ns-assembly-v1.0',
-          label: 'v1.0',
+          key: 'ns-assembly-small',
+          label: 'Small Digits',
+          // the front display faces -Y, so open on that side rather than the back
+          view: { x: 0.5, y: -1, z: 0.6 },
           children: [
             {
               key: 'ns-v1.0',
-              label: 'Full Assembly',
+              label: 'v1.0',
               isGroup: true,
               children: [
                 { key: 'ns-addons-v1.0', label: 'Addons', src: 'netscore-v2/models/assembly/v1.0/assembly-addons-v1.0.stl', colorHex: '0xFAB601', explodeOffset: {x: 0, y: 0, z: 20}},
-                { key: 'ns-top-v1.0', label: 'Top', src: 'netscore-v2/models/assembly/v1.0/assembly-top-v1.0.stl', colorHex: '0x83BC68', explodeOffset: {x: 0, y: 0, z: 10}},
-                { key: 'ns-bottom-v1.0', label: 'Bottom', src: 'netscore-v2/models/assembly/v1.0/assembly-bottom-v1.0.stl', colorHex: '0x83BC68', explodeOffset: {x: 0, y: 0, z: -25}},
-                { key: 'ns-body-v1.0', label: 'Body', src: 'netscore-v2/models/assembly/v1.0/assembly-body-v1.0.stl', colorHex: '0xFAB601', explodeOffset: {x: 0, y: 0, z: 0}},
-                { key: 'ns-body-speaker-btn-v1.0', label: 'Speaker w/ Gap', src: 'netscore-v2/models/assembly/v1.0/assembly-speaker-btn-v1.0.stl', colorHex: '0xFAB601', explodeOffset: {x: 0, y: 0, z: 0}, explodeRotation: { x: 0, y: 0, z: 45 }, rotationPivot: { x: -2, y: 14.5, z: 0 }},
-                { key: 'ns-body-speaker-v1.0', label: 'Speaker', src: 'netscore-v2/models/assembly/v1.0/assembly-speaker-v1.0.stl', colorHex: '0xFAB601', explodeOffset: {x: 0, y: 0, z: 0}, explodeRotation: { x: 0, y: 0, z: 45 }, rotationPivot: { x: 2, y: -14.5, z: 0 }}
+                { key: 'ns-top-v1.0', label: 'Top', src: 'netscore-v2/models/assembly/v1.0/assembly-top-small-v1.0.stl', colorHex: '0x83BC68', explodeOffset: {x: 0, y: 0, z: 10}},
+                { key: 'ns-main-board-v1.0', label: 'Main Board', src: 'netscore-common/models/pcb/main-board-v2.0.glb',
+                  scale: 1000, position: {x: -100, y: 100, z: -4.9}, explodeOffset: {x: 0, y: 0, z: 5}},
+                { key: 'ns-bottom-v1.0', label: 'Bottom', src: 'netscore-v2/models/assembly/v1.0/assembly-bottom-small-v1.0.stl', colorHex: '0x83BC68', explodeOffset: {x: 0, y: 0, z: -25}},
+                { key: 'ns-body-v1.0', label: 'Body', src: 'netscore-v2/models/assembly/v1.0/assembly-body-small-v1.0.stl', colorHex: '0xff7f00', 
+                  position: {x: 0, y: 0, z: -2.5}, explodeOffset: {x: 0, y: 0, z: 0}},
+                { key: 'ns-display-front-v1.0', label: 'Display Front', src: 'netscore-common/models/pcb/display-board-small-v2.0.glb',
+                  scale: 1000, rotation: {x: 90, y: 0, z: 0}, position: {x: -99.995, y: -19.875, z: 76.3}, explodeOffset: {x: 0, y: -20, z: 0}},
+                { key: 'ns-display-back-v1.0', label: 'Display Back', src: 'netscore-common/models/pcb/display-board-small-v2.0.glb',
+                  scale: 1000, rotation: {x: 90, y: 180, z: 0}, position: {x: 99.995, y: 19.875, z: 76.3}, explodeOffset: {x: 0, y: 20, z: 0}},
+                { key: 'ns-body-speaker-left-v1.0', label: 'Speaker L.', src: 'netscore-v2/models/assembly/v1.0/assembly-speaker-btn-v1.0.stl', colorHex: '0xFAB601', 
+                  position: {x: 0, y: 0, z: -2.5}, explodeOffset: {x: 0, y: 0, z: 0}, explodeRotation: { x: 0, y: 0, z: 45 }, rotationPivot: { x: -2, y: 14.5, z: 0 }},
+                { key: 'ns-body-speaker-right-v1.0', label: 'Speaker R.', src: 'netscore-v2/models/assembly/v1.0/assembly-speaker-v1.0.stl', colorHex: '0xFAB601', 
+                  position: {x: 0, y: 0, z: -2.5}, explodeOffset: {x: 0, y: 0, z: 0}, explodeRotation: { x: 0, y: 0, z: 45 }, rotationPivot: { x: 2, y: -14.5, z: 0 }}
+              ]
+            }
+          ]
+        },
+        {
+          key: 'ns-assembly-big',
+          label: 'Big Digits',
+          // the front display faces -Y, so open on that side rather than the back
+          view: { x: 0.5, y: -1, z: 0.6 },
+          children: [
+            {
+              key: 'ns-v1.0-big',
+              label: 'v1.0',
+              isGroup: true,
+              children: [
+                { key: 'ns-addons-big-v1.0', label: 'Addons', src: 'netscore-v2/models/assembly/v1.0/assembly-addons-v1.0.stl', colorHex: '0xFAB601', position: {x: 0, y: 0, z: 1.5}, explodeOffset: {x: 0, y: 0, z: 20}},
+                { key: 'ns-top-big-v1.0', label: 'Top', src: 'netscore-v2/models/outer/outer-top-big-v1.0.stl', colorHex: '0x83BC68', position: {x: 0, y: 0, z: 1.5}, explodeOffset: {x: 0, y: 0, z: 10}},
+                { key: 'ns-main-board-big-v1.0', label: 'Main Board', src: 'netscore-common/models/pcb/main-board-v2.0.glb',
+                  scale: 1000, position: {x: -100, y: 100, z: -2.725}, explodeOffset: {x: 0, y: 0, z: 5}},
+                { key: 'ns-bottom-big-v1.0', label: 'Bottom', src: 'netscore-v2/models/outer/outer-bottom-big-v1.0.stl', colorHex: '0x83BC68', position: {x: 0, y: 0, z: 1.5}, explodeOffset: {x: 0, y: 0, z: -25}},
+                { key: 'ns-body-big-v1.0', label: 'Body', src: 'netscore-v2/models/inner/inner-body-big-v1.0.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: 0}},
+                { key: 'ns-display-front-big-v1.0', label: 'Display Front', src: 'netscore-common/models/pcb/display-board-big-v2.0.glb',
+                  scale: 1000, rotation: {x: 90, y: 0, z: 0}, position: {x: -100, y: -19.875, z: 78.8}, explodeOffset: {x: 0, y: -20, z: 0}},
+                { key: 'ns-display-back-big-v1.0', label: 'Display Back', src: 'netscore-common/models/pcb/display-board-big-v2.0.glb',
+                  scale: 1000, rotation: {x: 90, y: 180, z: 0}, position: {x: 100, y: 19.875, z: 78.8}, explodeOffset: {x: 0, y: 20, z: 0}},
               ]
             }
           ]
@@ -187,6 +171,7 @@ const media = ref<IMedia[]>([
         }
       ]
     },
+    netscorePcbModels(2),
     {
       key: 'ns-inner',
       label: 'Inner Structure',
@@ -195,11 +180,12 @@ const media = ref<IMedia[]>([
           key: 'ns-inner-struct',
           label: 'Body',
           children: [
-            { key: 'ns-inner-body-v1.0', label: '1.0', src: 'netscore-v2/models/inner/inner-body-v1.0.stl', colorHex: '0xff7f00'},
-            { key: 'ns-inner-body-v1.1', label: '1.1', src: 'netscore-v2/models/inner/inner-body-v1.1.stl', colorHex: '0xff7f00'},
-            { key: 'ns-inner-body-v1.5', label: '1.5', src: 'netscore-v2/models/inner/inner-body-v1.5.stl', colorHex: '0xff7f00'},
-            { key: 'ns-inner-body-v1.6', label: '1.6', src: 'netscore-v2/models/inner/inner-body-v1.6.stl', colorHex: '0xff7f00'},
-            { key: 'ns-inner-body-v1.7', label: '1.7', src: 'netscore-v2/models/inner/inner-body-v1.7.stl', colorHex: '0xff7f00'}
+            { key: 'ns-inner-body-small-v1.0', label: '1.0', size: 'small', src: 'netscore-v2/models/inner/inner-body-small-v1.0.stl', colorHex: '0xff7f00'},
+            { key: 'ns-inner-body-small-v1.1', label: '1.1', size: 'small', src: 'netscore-v2/models/inner/inner-body-small-v1.1.stl', colorHex: '0xff7f00'},
+            { key: 'ns-inner-body-small-v1.5', label: '1.5', size: 'small', src: 'netscore-v2/models/inner/inner-body-small-v1.5.stl', colorHex: '0xff7f00'},
+            { key: 'ns-inner-body-small-v1.6', label: '1.6', size: 'small', src: 'netscore-v2/models/inner/inner-body-small-v1.6.stl', colorHex: '0xff7f00'},
+            { key: 'ns-inner-body-small-v1.7', label: '1.7', size: 'small', src: 'netscore-v2/models/inner/inner-body-small-v1.7.stl', colorHex: '0xff7f00'},
+            { key: 'ns-inner-body-big-v1.0', label: '1.0', size: 'big', src: 'netscore-v2/models/inner/inner-body-big-v1.0.stl', colorHex: '0xff7f00'}
           ]
         },
         {
@@ -213,7 +199,7 @@ const media = ref<IMedia[]>([
             { key: 'ns-speaker-holder-v1.4', label: '1.4', src: 'netscore-v2/models/inner/inner-speaker-holder-v1.4.stl', colorHex: '0xFAB601'},
             { key: 'ns-speaker-holder-v1.5', label: '1.5', src: 'netscore-v2/models/inner/inner-speaker-holder-v1.5.stl', colorHex: '0xFAB601'},
             { key: 'ns-speaker-holder-v1.6', label: '1.6', src: 'netscore-v2/models/inner/inner-speaker-holder-v1.6.stl', colorHex: '0xFAB601'},
-            { key: 'ns-speaker-holder-centered-v1.0', label: 'Centered 1.0', src: 'netscore-v2/models/inner/inner-speaker-holder-centered-v1.0.stl', colorHex: '0xFAB601'}
+            { key: 'ns-speaker-holder-v1.6-alt', label: '1.6 alt', src: 'netscore-v2/models/inner/inner-speaker-holder-v1.6-alt.stl', colorHex: '0xFAB601'}
           ]
         }
       ]
@@ -226,22 +212,24 @@ const media = ref<IMedia[]>([
           key: 'ns-top',
           label: 'Top',
           children: [
-            { key: 'ns-top-v1.0', label: 'v1.0', src: 'netscore-v2/models/outer/outer-top-v1.0.stl', colorHex: '0xff7f00'},
-            { key: 'ns-top-v1.1', label: 'v1.1', src: 'netscore-v2/models/outer/outer-top-v1.1.stl', colorHex: '0xff7f00'},
+            { key: 'ns-top-small-v1.0', label: 'v1.0', size: 'small', src: 'netscore-v2/models/outer/outer-top-small-v1.0.stl', colorHex: '0xff7f00'},
+            { key: 'ns-top-big-v1.0', label: 'v1.0', size: 'big', src: 'netscore-v2/models/outer/outer-top-big-v1.0.stl', colorHex: '0xff7f00'},
+            { key: 'ns-top-big-v1.1', label: 'v1.1', size: 'big', src: 'netscore-v2/models/outer/outer-top-big-v1.1.stl', colorHex: '0xff7f00'}
           ]
         },
         {
           key: 'ns-bottom',
           label: 'Bottom',
           children: [
-            { key: 'ns-bottom-v1.0', label: 'v1.0', src: 'netscore-v2/models/outer/outer-bottom-v1.0.stl', colorHex: '0xff7f00'}
+            { key: 'ns-bottom-small-v1.0', label: 'v1.0', size: 'small', src: 'netscore-v2/models/outer/outer-bottom-small-v1.0.stl', colorHex: '0xff7f00'},
+            { key: 'ns-bottom-big-v1.0', label: 'v1.0', size: 'big', src: 'netscore-v2/models/outer/outer-bottom-big-v1.0.stl', colorHex: '0xff7f00'}
           ]
         },
         {
           key: 'ns-addon',
-          label: 'Addon',
+          label: 'Volley Attachment',
           children: [
-            { key: 'ns-addon-v1.0', label: 'v1.0', src: 'netscore-v2/models/outer/outer-addon-v1.0.stl', colorHex: '0xffff00'}
+            { key: 'ns-addon-v1.0', label: 'v1.0', src: 'netscore-v2/models/attachments/outer-addon-v1.0.stl', colorHex: '0xffff00'}
           ]
         },
         {
@@ -287,8 +275,9 @@ const media = ref<IMedia[]>([
 </script>
 
 <style scoped lang="sass">
-.netscore-iframe 
+.netscore-iframe
   width: 100%
+  // placeholder until the simulator loads and fit-content takes over
   height: 690px
   border: none
   margin-top: 16px

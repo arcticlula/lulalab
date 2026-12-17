@@ -3,6 +3,17 @@
     <router-view></router-view>
 
     <div v-if="$route.name === 'projects'" class="toggle-wrapper">
+      <div class="side-toggles" role="group" aria-label="Show projects">
+        <n-button
+          v-for="side in sides"
+          :key="side.value"
+          :type="sidesOn.includes(side.value) ? 'primary' : 'default'"
+          :aria-pressed="sidesOn.includes(side.value)"
+          @click="toggleSide(side.value)"
+        >
+          {{ side.label }}
+        </n-button>
+      </div>
       <n-radio-group v-model:value="viewMode" size="medium">
         <n-radio-button value="tree" title="Tree View">
           <n-icon size="18" style="vertical-align: middle;"><TreeIcon /></n-icon>
@@ -30,6 +41,7 @@
           :key="project.name"
           :id="'project-' + project.name"
           class="project-details"
+          :class="{ favourite: project.favourite }"
         >
           <div class="post-date">{{ formatMonthYear(project.date) }}</div>
           <div class="post-title squid-title">{{ project.name }}</div>
@@ -104,16 +116,29 @@
     </div>
 
     <n-grid v-if="$route.name === 'projects' && viewMode === 'grid'" cols="1 s:2 m:2 l:3" :x-gap="24" :y-gap="24" responsive="screen">
-      <n-gi v-for="project in displayedProjects" :key="project.name">
-        <n-card class="card" hoverable>
+      <n-gi v-for="{ key, members, shown: project, favourite } in gridCards" :key="key">
+        <n-card class="card" :class="{ favourite, grouped: members.length > 1 }" hoverable>
           <template #header>
             <div class="card-header">
               <span class="card-title squid-title">{{ project.name }}</span>
               <span class="card-date">{{  formatMonthYear(project.date) }}</span>
             </div>
           </template>
+          <template v-if="members.length > 1" #header-extra>
+            <n-radio-group
+              :value="project.routeName"
+              size="small"
+              aria-label="Version"
+              @update:value="(routeName: string) => pickedVersion[key] = routeName"
+            >
+              <n-radio-button v-for="member in members" :key="member.routeName" :value="member.routeName">
+                {{ member.version ?? member.name }}
+              </n-radio-button>
+            </n-radio-group>
+          </template>
           <template #cover>
-            <router-link :to="{ name: project.routeName }">
+            <!-- keyed so a different version gets a fresh picture and video -->
+            <router-link :key="project.routeName" :to="{ name: project.routeName }">
               <!-- Images: use <picture> for graceful fallback -->
               <template v-if="project.srcType === 'image'">
                 <picture v-if="!failedAvif.has(project.name)">
@@ -199,10 +224,11 @@
 
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
   import { Grid24Regular as GridIcon, TextBulletListTree24Regular as TreeIcon } from '@vicons/fluent';
 
   import { formatMonthYear } from '../utils/date';
-  import { projectData, Project } from '../data/projects';
+  import { projectData, Project, Category } from '../data/projects';
 
   type ViewMode = 'tree' | 'grid';
   const viewMode = ref<ViewMode>((localStorage.getItem('viewMode') as ViewMode) || 'tree');
@@ -221,6 +247,35 @@
   const selectedProjectKey = ref<string | null>(null);
 
   const activeTags = ref<string[]>([]);
+
+  // Hardware / Software / 3D Printing toggles, all on by default. With some off, ?focus= lists the ones left on
+  // (comma-separated), so a link can open the listing already filtered.
+  const sides: { value: Category; label: string }[] = [
+    { value: 'hardware', label: 'Hardware' },
+    { value: 'software', label: 'Software' },
+    { value: 'printing', label: '3D Printing' },
+  ];
+  const allSides = sides.map(s => s.value);
+  const route = useRoute();
+  const router = useRouter();
+  const sidesOn = computed<Category[]>(() => {
+    const q = typeof route.query.focus === 'string' ? route.query.focus.split(',') : [];
+    const on = allSides.filter(s => q.includes(s));
+    return on.length ? on : allSides;
+  });
+
+  function toggleSide(side: Category) {
+    const on = sidesOn.value;
+    // the last side left on stays on - with none on there would be nothing to list
+    if (on.length === 1 && on[0] === side) return;
+    const next = allSides.filter(s => s === side ? !on.includes(s) : on.includes(s));
+    router.replace({ query: { ...route.query, focus: next.length < allSides.length ? next.join(',') : undefined } });
+  }
+
+  /** sum of the project's scores in the sides that are on */
+  function sideScore(project: Project) {
+    return sidesOn.value.reduce((sum, side) => sum + (project.scores[side] ?? 0), 0);
+  }
 
   const projects = ref<Project[]>(projectData.filter(p => !p.hidden));
 
@@ -264,7 +319,6 @@
       const selectedOption = option[0];
       if (selectedOption?.isLeaf) {
         selectedProjectKey.value = selectedOption.key as string;
-        // Scroll to the specific project element
         const elementId = `project-${selectedOption.key}`;
         const element = document.getElementById(elementId);
         if (element) {
@@ -279,20 +333,61 @@
   }
 
   const filteredProjects = computed(() => {
-    if (activeTags.value.length === 0) {
-      return sortedProjects.value;
-    }
     return sortedProjects.value.filter(project =>
+      sideScore(project) > 0 &&
       activeTags.value.every(tag => project.keywords.includes(tag))
     );
   });
 
-  const displayedProjects = computed<DisplayProject[]>(() => {
-    return filteredProjects.value.map(p => {
-      const explicitIsAvif = p.src.toLowerCase().endsWith('.avif');
-      const avifCandidate = explicitIsAvif ? p.src : deriveAvifPath(p.src);
-      return { ...p, avifSrc: avifCandidate, originalSrc: p.src };
+  function toDisplay(p: Project): DisplayProject {
+    const explicitIsAvif = p.src.toLowerCase().endsWith('.avif');
+    const avifCandidate = explicitIsAvif ? p.src : deriveAvifPath(p.src);
+    return { ...p, avifSrc: avifCandidate, originalSrc: p.src };
+  }
+
+  /** the tree, in date order */
+  const displayedProjects = computed<DisplayProject[]>(() => filteredProjects.value.map(toDisplay));
+
+  interface GridCard {
+    key: string;
+    /** the members that pass the filters, oldest first */
+    members: DisplayProject[];
+    /** the member picked on the card, or the one it opens on (the highest favourite, then the newest) */
+    shown: DisplayProject;
+    favourite: number;
+  }
+
+  /** the routeName picked on each group card, by card key */
+  const pickedVersion = ref<Record<string, string>>({});
+
+  // A family or group shares one grid card, at its newest member's place. With some sides off, the grid lists the
+  // highest scores in the sides left on first. Then higher favourite levels; ties keep the date order (sort is stable).
+  // A card ranks by its best member.
+  const gridCards = computed<GridCard[]>(() => {
+    const byKey = new Map<string, Project[]>();
+    for (const p of filteredProjects.value) {
+      const groupKey = p.group ?? p.family;
+      const key = groupKey ? `group:${groupKey}` : `project:${p.routeName}`;
+      const members = byKey.get(key);
+      if (members) members.push(p);
+      else byKey.set(key, [p]);
+    }
+
+    const byScore = sidesOn.value.length < allSides.length;
+    const cards = [...byKey].map(([key, newestFirst]) => {
+      // a pick that the filters hide falls back to the lead; reduce keeps the earlier, newer member on a tie
+      const lead = newestFirst.reduce((best, p) => (p.favourite ?? 0) > (best.favourite ?? 0) ? p : best);
+      const shown = newestFirst.find(p => p.routeName === pickedVersion.value[key]) ?? lead;
+      return {
+        key,
+        members: [...newestFirst].reverse().map(toDisplay),
+        shown: toDisplay(shown),
+        favourite: Math.max(...newestFirst.map(p => p.favourite ?? 0)),
+        score: Math.max(...newestFirst.map(sideScore)),
+      };
     });
+    cards.sort((a, b) => (byScore ? b.score - a.score : 0) || b.favourite - a.favourite);
+    return cards;
   });
 
   function onImageAvifFail(project: DisplayProject) {
@@ -338,11 +433,19 @@ a
 
 .toggle-wrapper
   display: flex
-  justify-content: flex-end
+  justify-content: space-between
+  align-items: center
+  flex-wrap: wrap
+  gap: 12px
   width: 100%
   margin-bottom: 16px
   position: relative
   z-index: 10
+
+// separate buttons, not a segmented control: each side switches on and off by itself
+.side-toggles
+  display: flex
+  gap: 6px
 
 .sticky-filter-wrapper
   position: sticky
@@ -369,6 +472,19 @@ a
   transition: opacity 0.2s
   &:hover
     opacity: 0.8
+
+// clipping to the card's own radius keeps the cover's corners inside the border; Naive UI rounds the cover at 3px
+.card
+  border-radius: 12px
+  overflow: hidden
+
+// the version picker sits beside the title, and wraps under the date when both don't fit on one line.
+// Naive gives the title flex: 1 with a zero basis, which would squeeze the title instead of wrapping
+.card.grouped :deep(.n-card-header)
+  flex-wrap: wrap
+  gap: 12px
+  .n-card-header__main
+    flex: 1 1 auto
 
 .card-image
   width: 100%
@@ -472,6 +588,20 @@ a
 
 .project-footer
   margin-top: 16px
+
+// faint gold wash for favourite projects, strongest at the top left
+.favourite
+  background-image: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05) 60%)
+  border: 1px solid rgba(212, 175, 55, 0.45)
+  border-radius: 12px
+
+.project-details.favourite
+  padding: 16px 20px
+  // the gold wash lifts the background, so the date needs more opacity to keep 4.5:1
+  .post-date
+    opacity: 0.85
+  &:last-child
+    border: 1px solid rgba(212, 175, 55, 0.45)
 
 .empty-selection
   display: flex

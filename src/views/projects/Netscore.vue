@@ -20,7 +20,7 @@
     
     <n-p class="squid-semi-title">Scoreboard Simulation</n-p>
     <n-p>Press the buttons in the remotes to navigate and hold to enter the menus.</n-p>
-    <LazyIframe src="netscore/component/index.html" class="netscore-iframe" />
+    <LazyIframe src="netscore/component/index.html" class="netscore-iframe" scrolling="no" fit-content />
     
     <n-p class="squid-semi-title">Key Features</n-p>
     <n-ul>
@@ -79,6 +79,7 @@ import { ref } from 'vue';
 
 import LazyIframe from '../../components/LazyIframe.vue';
 import ProjectTemplate from '../../components/ProjectTemplate.vue';
+import { netscorePcbModels, netscoreSuctionCupMount } from '../../data/netscore';
 import { IMedia, ICascadeCategory } from '../../models/media';
 
 const media = ref<IMedia[]>([
@@ -100,66 +101,55 @@ const media = ref<IMedia[]>([
 
   const models = ref<ICascadeCategory[]>([
     {
-      key: 'ns-pcb',
-      label: 'PCB',
-      children: [
-        {
-          key: 'ns-display-board',
-          label: 'Display Board',
-          children: [
-            { key: 'ns-display-board-v1.0', label: '1.0', src: 'netscore/models/pcb/display-board-v1.0.glb'},
-            { key: 'ns-display-board-v1.2', label: '1.2', src: 'netscore/models/pcb/display-board-v1.2.glb', bareSrc: 'netscore/models/pcb/display-board-v1.2-bare.glb'}
-          ]
-        },
-        {
-          key: 'ns-main-board',
-          label: 'Main Board',
-          children: [
-            { key: 'ns-main-board-v1.0', label: '1.0', src: 'netscore/models/pcb/main-board-v1.0.glb', bareSrc: 'netscore/models/pcb/main-board-v1.0-bare.glb'}
-          ]
-        }
-      ]
-    },
-        {
       key: 'ns-assembly',
       label: 'Assembly',
       children: [
         {
-          key: 'ns-assembly-v1.5',
-          label: 'v1.5',
-          children: [
-            {
-              key: 'ns-v1.5',
-              label: 'Full Assembly',
-              isGroup: true,
-              children: [
-                { key: 'ns-handle-v1.5', label: 'Handle', src: 'netscore/models/assembly/v1.5/assembly-handle-v1.5.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 20}},
-                { key: 'ns-top-v1.5', label: 'Top', src: 'netscore/models/assembly/v1.5/assembly-top-v1.5.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: 10}},
-                { key: 'ns-button-v1.5', label: 'Button', src: 'netscore/models/assembly/v1.5/assembly-btn-v1.5.stl', colorHex: '0xd6e5bd', explodeOffset: {x: 0, y: 0, z: 15}},
-                { key: 'ns-bottom-v1.5', label: 'Bottom', src: 'netscore/models/assembly/v1.5/assembly-bottom-v1.5.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: -15}},
-                { key: 'ns-body-v1.5', label: 'Body', src: 'netscore/models/assembly/v1.5/assembly-inner-body-v1.5.stl', colorHex: '0xbcd8ec', explodeOffset: {x: 0, y: 0, z: 0}},
-                { key: 'ns-body-spacer-v1.5', label: 'Body spacer', src: 'netscore/models/assembly/v1.5/assembly-inner-body-spacer-v1.5.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 3}}
-              ]
-            }
-          ]
-        },
-        {
-          key: 'ns-assembly-v1.0',
-          label: 'v1.0',
+          key: 'ns-assembly-small',
+          label: 'Main Unit',
+          // the front display faces -Y, so open on that side rather than the back
+          view: { x: 0.5, y: -1, z: 0.6 },
           children: [
             {
               key: 'ns-v1.0',
-              label: 'Full Assembly',
+              label: 'v1.0',
               isGroup: true,
               children: [
                 { key: 'ns-handle-v1.0', label: 'Handle', src: 'netscore/models/assembly/v1.0/assembly-handle-v1.0.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 20}},
                 { key: 'ns-top-v1.0', label: 'Top', src: 'netscore/models/assembly/v1.0/assembly-top-v1.0.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: 10}},
-                { key: 'ns-button-v1.0', label: 'Button', src: 'netscore/models/assembly/v1.0/assembly-btn-v1.0.stl', colorHex: '0xd6e5bd', explodeOffset: {x: 0, y: 0, z: 15}},
+                { key: 'ns-button-v1.0', label: 'Button', src: 'netscore/models/assembly/v1.0/assembly-btn-v1.0.stl', colorHex: '0xd6e5bd', explodeOffset: {x: 0, y: 0, z: 15}, defaultHidden: true},
+                { key: 'ns-main-board-v1.0', label: 'Main Board', src: 'netscore-common/models/pcb/main-board-v1.0.glb',
+                  scale: 1000, position: {x: -100, y: 100, z: -0.8}, explodeOffset: {x: 0, y: 0, z: 6}},
                 { key: 'ns-bottom-v1.0', label: 'Bottom', src: 'netscore/models/assembly/v1.0/assembly-bottom-v1.0.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: -15}},
-                { key: 'ns-body-front-v1.0', label: 'Body front', src: 'netscore/models/assembly/v1.0/assembly-inner-body-front-v1.0.stl', colorHex: '0xbcd8ec', explodeOffset: {x: 0, y: -10, z: 0}},
-                { key: 'ns-body-back-v1.0', label: 'Body back', src: 'netscore/models/assembly/v1.0/assembly-inner-body-back-v1.0.stl', colorHex: '0xbcd8ec', explodeOffset: {x: 0, y: 10, z: 0}},
-                { key: 'ns-body-union-v1.0', label: 'Body union', src: 'netscore/models/assembly/v1.0/assembly-inner-body-union-v1.0.stl', colorHex: '0xdcccec', explodeOffset: {x: 0, y: 0, z: -4}},
-                { key: 'ns-body-spacer-v1.0', label: 'Body spacer', src: 'netscore/models/assembly/v1.0/assembly-inner-body-spacer-v1.0.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 3}}
+                { key: 'ns-body-front-v1.0', label: 'Body Front', src: 'netscore/models/assembly/v1.0/assembly-inner-body-front-v1.0.stl', colorHex: '0xbcd8ec', explodeOffset: {x: 0, y: -10, z: 0}},
+                { key: 'ns-display-front-v1.0', label: 'Display Front', src: 'netscore-common/models/pcb/display-board-small-v1.1.glb',
+                  scale: 1000, rotation: {x: 90, y: 0, z: 0}, position: {x: -100, y: -12.275, z: 76.3}, explodeOffset: {x: 0, y: -20, z: 0}},
+                { key: 'ns-body-back-v1.0', label: 'Body Back', src: 'netscore/models/assembly/v1.0/assembly-inner-body-back-v1.0.stl', colorHex: '0xbcd8ec', explodeOffset: {x: 0, y: 10, z: 0}},
+                { key: 'ns-display-back-v1.0', label: 'Display Back', src: 'netscore-common/models/pcb/display-board-small-v1.1.glb',
+                  scale: 1000, rotation: {x: 90, y: 180, z: 0}, position: {x: 100, y: 12.275, z: 76.3}, explodeOffset: {x: 0, y: 20, z: 0}},
+                { key: 'ns-body-union-v1.0', label: 'Body Union', src: 'netscore/models/assembly/v1.0/assembly-inner-body-union-v1.0.stl', colorHex: '0xdcccec', explodeOffset: {x: 0, y: 0, z: -4}},
+                { key: 'ns-body-spacer-v1.0', label: 'Spacer', src: 'netscore/models/assembly/v1.0/assembly-inner-body-spacer-v1.0.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 3}}
+              ]
+            },
+            {
+              key: 'ns-v2.0',
+              label: 'Padel',
+              isGroup: true,
+              children: [
+                { key: 'ns-top-v1.5', label: 'Top', src: 'netscore/models/assembly/v1.5/assembly-top-v1.5.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: 20}},
+                { key: 'ns-handle-v1.5', label: 'Handle', src: 'netscore/models/assembly/v1.5/assembly-handle-v1.5.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 20}, defaultHidden: true},
+                { key: 'ns-button-v1.5', label: 'Button', src: 'netscore/models/assembly/v1.5/assembly-btn-v1.5.stl', colorHex: '0xd6e5bd', explodeOffset: {x: 0, y: 0, z: 25}, defaultHidden: true},
+                { key: 'ns-main-board-v1.5', label: 'Main Board', src: 'netscore-common/models/pcb/main-board-v1.0.glb',
+                  scale: 1000, position: {x: -100, y: 100, z: -0.8}, explodeOffset: {x: 0, y: 0, z: 6}},
+                { key: 'ns-bottom-v1.5', label: 'Bottom', src: 'netscore/models/assembly/v1.5/assembly-bottom-v1.5.stl', colorHex: '0xff7f00', explodeOffset: {x: 0, y: 0, z: -15}},
+                { ...netscoreSuctionCupMount('ns-suction-mount-left-v1.5'), label: 'Suction Cup L.', partGroup: 'Suction Cups', position: {x: -69, y: -38, z: -11}, rotation: {x: -90, y: 0, z: 0}, explodeOffset: {x: 0, y: -15, z: -15}},
+                { ...netscoreSuctionCupMount('ns-suction-mount-right-v1.5'), label: 'Suction Cup R.', partGroup: 'Suction Cups', position: {x: 69, y: -38, z: -11}, rotation: {x: -90, y: 0, z: 0}, explodeOffset: {x: 0, y: -15, z: -15}},
+                { key: 'ns-body-v1.5', label: 'Body', src: 'netscore/models/assembly/v1.5/assembly-inner-body-v1.5.stl', colorHex: '0xbcd8ec', explodeOffset: {x: 0, y: 0, z: 0}},
+                { key: 'ns-display-front-v1.5', label: 'Display Front', src: 'netscore-common/models/pcb/display-board-small-v1.1.glb',
+                  scale: 1000, rotation: {x: 90, y: 0, z: 0}, position: {x: -100, y: -12.275, z: 80.3}, explodeOffset: {x: 0, y: -20, z: 0}},
+                { key: 'ns-display-back-v1.5', label: 'Display Back', src: 'netscore-common/models/pcb/display-board-small-v1.1.glb',
+                  scale: 1000, rotation: {x: 90, y: 180, z: 0}, position: {x: 100, y: 12.275, z: 80.3}, explodeOffset: {x: 0, y: 20, z: 0}},
+                { key: 'ns-body-spacer-v1.5', label: 'Spacer', src: 'netscore/models/assembly/v1.5/assembly-inner-body-spacer-v1.5.stl', colorHex: '0xf9e1a8', explodeOffset: {x: 0, y: 0, z: 15}}
               ]
             }
           ]
@@ -184,6 +174,7 @@ const media = ref<IMedia[]>([
         }
       ]
     },
+    netscorePcbModels(1),
     {
       key: 'ns-inner',
       label: 'Inner Structure',
@@ -200,7 +191,7 @@ const media = ref<IMedia[]>([
         },
         {
           key: 'ns-inner-union',
-          label: 'Union',
+          label: 'Body Union',
           children: [
             { key: 'ns-inner-union-v1.0', label: '1.0', src: 'netscore/models/inner/inner-struct-union-v1.0.stl'}
           ]
@@ -262,8 +253,9 @@ const media = ref<IMedia[]>([
 </script>
 
 <style scoped lang="sass">
-.netscore-iframe 
+.netscore-iframe
   width: 100%
+  // placeholder until the simulator loads and fit-content takes over
   height: 480px
   border: none
   margin-top: 16px

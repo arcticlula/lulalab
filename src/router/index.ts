@@ -79,6 +79,30 @@ const routes: Array<RouteRecordRaw> = [
         meta: { background: 'black' }
       },
       {
+        path: 'walkman-remote',
+        name: 'walkman-remote',
+        component: () => import("../views/projects/WalkmanRemote.vue"),
+        meta: { background: 'black' }
+      },
+      {
+        path: 'soundscope',
+        name: 'soundscope',
+        component: () => import("../views/projects/Soundscope.vue"),
+        meta: { background: 'black' }
+      },
+      {
+        path: 'space-impact',
+        name: 'space-impact',
+        component: () => import("../views/projects/SpaceImpact.vue"),
+        meta: { background: 'black' }
+      },
+      {
+        path: 'ps2-multitap',
+        name: 'ps2-multitap',
+        component: () => import("../views/projects/PS2Multitap.vue"),
+        meta: { background: 'black' }
+      },
+      {
         path: 'lulalab',
         name: 'lulalab',
         component: () => import("../views/projects/Lulalab.vue"),
@@ -151,6 +175,22 @@ const routes: Array<RouteRecordRaw> = [
     }
   },
   {
+    path: "/rants",
+    name: "rants",
+    component: () => import("../views/Rants.vue"),
+    meta: {
+      background: 'crosshatch'
+    }
+  },
+  {
+    path: "/ideas",
+    name: "ideas",
+    component: () => import("../views/Ideas.vue"),
+    meta: {
+      background: 'crosshatch'
+    }
+  },
+  {
     path: "/about",
     name: "about",
     component: () => import("../views/About.vue"),
@@ -163,10 +203,11 @@ const routes: Array<RouteRecordRaw> = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior(to, from, savedPosition) {
-    console.log(to, from, savedPosition);
+  scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) {
       return savedPosition;
+    } else if (to.hash) {
+      return { el: to.hash, top: 24, behavior: 'smooth' };
     } else {
       return { top: 0 };
     }

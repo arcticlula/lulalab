@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>wrl2glb</title></head>
+<body><div id="status">working...</div>
+<script type="module">
+import * as THREE from 'three';
+import { VRMLLoader } from 'three/examples/jsm/loaders/VRMLLoader.js';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+
+const s = document.getElementById('status');
+const q = new URLSearchParams(location.search);
+const src = q.get('src') || '/_conv.wrl';
+const bare = q.get('bare') === '1';
+
+new VRMLLoader().load(src, async (scene) => {
+  try {
+    if (bare) {
+      const root = scene.children[0] || scene;
+      const whole = new THREE.Box3().setFromObject(root);
+      const wholeDiag = whole.getSize(new THREE.Vector3()).length();
+      const keep = [], drop = [];
+      for (const child of [...root.children]) {
+        const d = new THREE.Box3().setFromObject(child).getSize(new THREE.Vector3()).length();
+        (d > wholeDiag * 0.5 ? keep : drop).push(child);
+      }
+      drop.forEach(o => root.remove(o));
+      s.dataset.kept = keep.length + '/' + (keep.length + drop.length);
+    }
+    const glb = await new GLTFExporter().parseAsync(scene, { binary: true });
+    await fetch('http://localhost:8907/save', { method: 'POST', body: glb });
+    s.textContent = 'DONE bytes=' + glb.byteLength + ' kept=' + (s.dataset.kept || 'all');
+  } catch (e) { s.textContent = 'ERROR ' + e.message; }
+}, undefined, (e) => { s.textContent = 'LOAD_ERROR ' + (e && e.message); });
+</script></body></html>

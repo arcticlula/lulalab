@@ -1,19 +1,76 @@
-// import { ref } from "vue";
+export type Category = 'hardware' | 'software' | 'printing';
 
 export interface Project {
   name: string;
   date: string;
   keywords: string[];
   description: string;
-  status: 'Ongoing' | 'Prototype' | 'Completed' | 'Deprecated';
+  status: 'Permanently Ongoing' | 'Ongoing' | 'Prototype' | 'Completed' | 'Deprecated';
   src: string;
   srcType: 'image' | 'video';
   routeName: string;
+  /** internal 1-5 rating of how much of the project is each kind of work, never shown on the site.
+   *  The project lists under every listing toggle it has a score for, and the grid orders by the scores of the toggles that are on. */
+  scores: Partial<Record<Category, number>>;
   /** keeps the entry out of the listings and the home page - the page itself still works if you know the url */
   hidden?: boolean;
+  /** favourite level, 1 and up: any level gives the card a faint gold background, and the grid view lists higher levels first */
+  favourite?: number;
+  /** projects sharing a family are versions of each other: they get a version timeline and share one card in the grid view */
+  family?: string;
+  /** label on the version timeline and the grid card's version picker - falls back to the name */
+  version?: string;
+  /** shares a grid card with this family without joining its version timeline, for a related project that isn't a version of it */
+  group?: string;
 }
 
 export const projectData: Project[] = [
+  {
+    name: 'Space Impact',
+    date: '2026-12-12',
+    keywords: ['Hardware', 'Software', 'Embedded C', 'RP2040', 'Web App', 'Retro Gaming', 'Reverse Engineering'],
+    description: "The Nokia 3310's Space Impact on a little RP2040 handheld - built from the phone's own firmware, with the real sprites, waves and terrain of all eight levels, bosses included.",
+    status: 'Ongoing',
+    src: 'space-impact/videos/gameplay.mp4',
+    srcType: 'video',
+    routeName: 'space-impact',
+    scores: { hardware: 2, software: 3, printing: 2 },
+  },
+  {
+    name: 'PS1 Soundscope',
+    date: '2026-11-30',
+    keywords: ['Software', 'Web App', 'Android', 'Reverse Engineering', 'Retro Gaming', 'Audio'],
+    description: "The PS1 CD player's SoundScope visualizer rebuilt for the browser and my TV from my own console's BIOS - all 24 effects, the original controls (except record) and even the original code quirks, like the 32-bit overflow.",
+    status: 'Completed',
+    src: 'soundscope/videos/effects-tour.mp4',
+    srcType: 'video',
+    routeName: 'soundscope',
+    scores: { software: 3 },
+  },
+  {
+    name: 'Walkman Remote',
+    date: '2026-10-15',
+    keywords: ['Hardware', 'Software', 'Embedded C++', 'ESP32', 'BLE', 'Web App', 'Reverse Engineering'],
+    description: "An ESP32-C3 that passes as Sony's long-gone RMT-NWS20 Bluetooth remote for my NW-A35 - figured out by pulling the Walkman's firmware apart to find what it actually checks.",
+    status: 'Completed',
+    src: 'walkman-remote/images/web-ui.png',
+    srcType: 'image',
+    routeName: 'walkman-remote',
+    scores: { hardware: 3, software: 4, printing: 3 },
+    hidden: true
+  },
+  {
+    name: 'PS2 Multi-Tappy',
+    date: '2026-10-08',
+    keywords: ['Hardware', 'Software', 'Embedded C', 'ESP32', 'RP2040', 'Bluetooth', 'Retro Gaming', 'Reverse Engineering'],
+    description: 'An internal board for the PS2 slim (for now...) that connects to Bluetooth controllers and can act as a multitap on both ports - up to 8̶ 7 players - also has the ability to emulate a memory card as well as load PS2 Executables/Games.',
+    status: 'Ongoing',
+    src: 'ps2-multitap/images/PXL_20261122_052457285.jpg',
+    srcType: 'image',
+    routeName: 'ps2-multitap',
+    scores: { hardware: 5, software: 5 },
+    favourite: 3,
+  },
   {
     name: 'Mood Light',
     date: '2025-09-08',
@@ -23,6 +80,7 @@ export const projectData: Project[] = [
     src: 'mood-light/videos/PXL_20250911_232403363.mp4',
     srcType: 'video',
     routeName: 'mood-light',
+    scores: { hardware: 2, software: 3, printing: 3 },
   },
   {
     name: 'Netscore',
@@ -32,7 +90,11 @@ export const projectData: Project[] = [
     status: 'Completed',
     src: 'netscore/images/PXL_20250301_000104064.jpg',
     srcType: 'image',
-    routeName: 'netscore'
+    routeName: 'netscore',
+    scores: { hardware: 5, software: 4, printing: 4 },
+    favourite: 1,
+    family: 'netscore',
+    version: 'V1'
   },
   {
     name: 'Netscore V2',
@@ -42,7 +104,11 @@ export const projectData: Project[] = [
     status: 'Completed',
     src: 'netscore-v2/images/logo.jpg',
     srcType: 'image',
-    routeName: 'netscore-v2'
+    routeName: 'netscore-v2',
+    scores: { hardware: 5, software: 4, printing: 4 },
+    favourite: 1,
+    family: 'netscore',
+    version: 'V2'
   },
   {
     name: 'Netscore V3',
@@ -50,20 +116,25 @@ export const projectData: Project[] = [
     keywords: ['Hardware', 'Software', 'Embedded C++', 'ESP32', 'BLE', 'Sports'],
     description: "Third revision of the Netscore scoreboard, rebuilt around a proper piezo driver, a beefier power rail and FPC display slots.",
     status: 'Ongoing',
-    src: 'netscore-v3/images/pcbs/main-board-front.png',
+    src: 'netscore-v3/images/IMG-20261008-WA0024.jpg',
     srcType: 'image',
-    routeName: 'netscore-v3'
+    routeName: 'netscore-v3',
+    scores: { hardware: 5, software: 5, printing: 5 },
+    favourite: 3,
+    family: 'netscore',
+    version: 'V3'
   },
   {
     name: 'Lulalab',
     date: '2025-11-09',
     keywords: ['Software', 'Web App', 'Vue', 'Three.js', 'WebGL', 'Performance', 'Responsive Design'],
-    description: 'This website - a static Vue app that ships its own WebGL board viewer, hands out AVIF whenever the browser takes it, and rebuilds its layout instead of shrinking it on small screens.',
-    status: 'Ongoing',
+    description: 'This website - a Vue app with a custom WebGL model viewer, tons of interactive bits and serves AVIF to save bandwidth whenever the browser takes it.',
+    status: 'Permanently Ongoing',
     src: 'lulalab/images/projects-grid.jpg',
     srcType: 'image',
     routeName: 'lulalab',
-    hidden: true
+    scores: { software: 5 },
+    hidden: false
   },
   {
     name: 'Plant Sniffer',
@@ -73,7 +144,8 @@ export const projectData: Project[] = [
     status: 'Completed',
     src: 'plant-sniffer/videos/PXL_20230904_143511372.mp4',
     srcType: 'video',
-    routeName: 'plant-sniffer'
+    routeName: 'plant-sniffer',
+    scores: { hardware: 3, software: 3, printing: 4 }
   },
   {
     name: 'Home OpenSCAD',
@@ -83,7 +155,8 @@ export const projectData: Project[] = [
     status: 'Completed',
     src: 'home-scad/images/IMG-20200428-WA0016.jpg',
     srcType: 'image',
-    routeName: 'home-openscad'
+    routeName: 'home-openscad',
+    scores: { printing: 4 }
   },
   {
     name: 'FM Transmitter',
@@ -93,7 +166,8 @@ export const projectData: Project[] = [
     srcType: 'image',
     status: 'Completed',
     src: 'fm-transmitter/images/IMG_3963.jpg',
-    routeName: 'fm-transmitter'
+    routeName: 'fm-transmitter',
+    scores: { hardware: 3 }
   },
   {
     name: 'Goalie Rotation Timer',
@@ -103,7 +177,8 @@ export const projectData: Project[] = [
     srcType: 'video',
     status: 'Prototype',
     src: 'goalie-rotation-timer/videos/cover.mp4',
-    routeName: 'goalie-rotation-timer'
+    routeName: 'goalie-rotation-timer',
+    scores: { hardware: 4, software: 2 }
   },
   {
     name: 'Foosball Goal Counter',
@@ -113,7 +188,8 @@ export const projectData: Project[] = [
     status: 'Prototype',
     src: 'foosball-goal-counter/videos/cover.mp4',
     srcType: 'video',
-    routeName: 'foosball-goal-counter'
+    routeName: 'foosball-goal-counter',
+    scores: { hardware: 4, software: 2, printing: 4 }
   },
   {
     name: "Rita's Garage Door Remote",
@@ -123,7 +199,8 @@ export const projectData: Project[] = [
     status: 'Completed',
     srcType: 'image',
     src: 'comando-rita/images/PXL_20240818_233012353.jpg',
-    routeName: 'comando-rita'
+    routeName: 'comando-rita',
+    scores: { hardware: 2, printing: 4 }
   },
   {
     name: 'Battery Charger',
@@ -133,7 +210,8 @@ export const projectData: Project[] = [
     status: 'Completed',
     srcType: 'image',
     src: 'bat-charger/images/cover.jpg',
-    routeName: 'bat-charger'
+    routeName: 'bat-charger',
+    scores: { hardware: 2 }
   },
   {
     name: 'Dumbledoor',
@@ -143,7 +221,8 @@ export const projectData: Project[] = [
     status: 'Ongoing',
     srcType: 'video',
     src: 'dumb-le-door/videos/PXL_20250902_143514640.mp4',
-    routeName: 'dumb-le-door'
+    routeName: 'dumb-le-door',
+    scores: { hardware: 4, software: 4 }
   },
   {
     name: 'Better Courts',
@@ -153,7 +232,8 @@ export const projectData: Project[] = [
     status: 'Deprecated',
     srcType: 'image',
     src: 'better-courts/images/cover.jpg',
-    routeName: 'better-courts'
+    routeName: 'better-courts',
+    scores: { software: 4 }
   },
   {
     name: 'What The Fuzz!',
@@ -163,7 +243,8 @@ export const projectData: Project[] = [
     status: 'Completed',
     srcType: 'image',
     src: 'wtf/images/cover.jpg',
-    routeName: 'wtf'
+    routeName: 'wtf',
+    scores: { hardware: 4 }
   },
   {
     name: 'Mondays',
@@ -173,7 +254,8 @@ export const projectData: Project[] = [
     status: 'Completed',
     src: 'mondays/videos/cover.mp4',
     srcType: 'video',
-    routeName: 'mondays'
+    routeName: 'mondays',
+    scores: { software: 4 }
   },
   {
     name: 'Things',
@@ -183,10 +265,21 @@ export const projectData: Project[] = [
     status: 'Ongoing',
     srcType: 'video',
     src: 'things/videos/cover.mp4',
-    routeName: 'things'
+    routeName: 'things',
+    scores: { software: 5 }
   }
 ];
 
 export function getProjectByRouteName(routeName: string): Project | undefined {
   return projectData.find(project => project.routeName === routeName);
+}
+
+/** every visible version in the project's family, oldest first - just the project itself when it has no family */
+export function getProjectVersions(routeName: string): Project[] {
+  const project = getProjectByRouteName(routeName);
+  if (!project) return [];
+  if (!project.family) return [project];
+  return projectData
+    .filter(p => p.family === project.family && (!p.hidden || p === project))
+    .sort((a, b) => a.date.localeCompare(b.date));
 }

@@ -25,6 +25,8 @@ import type { GlobalThemeOverrides } from 'naive-ui'
 
 const COLOR_FIRST_KEY = 'electrolula-color'
 const COLOR_SKIP_KEY = 'electrolula-color-skip'
+// Set after 3 skips in one session; locks the pink theme until localStorage is cleared
+const COLOR_SKIPAROO_KEY = 'electrolula-color-skiparoo'
 
 function getComplementaryColor(hex: string): string {
   const n = hex.replace('#', '')
@@ -62,11 +64,14 @@ const showModal = ref(false)
 const hasVisited = ref(localStorage.getItem(COLOR_FIRST_KEY) ?? '')
 const hasSkipped = ref(localStorage.getItem(COLOR_SKIP_KEY) ?? '')
 const sessionSkipCount = ref(0)
+let isSkiparoo = false
 
 onMounted(() => {
   console.log('ColorPickerModal mounted', hasVisited.value, hasSkipped.value)
-  
-  if (hasVisited.value) {
+
+  if (localStorage.getItem(COLOR_SKIPAROO_KEY)) {
+    applySkiparoo()
+  } else if (hasVisited.value) {
     console.log('User has already selected a color:', hasVisited.value)
     applyColorTheme(hasVisited.value)
   } else {
@@ -75,6 +80,7 @@ onMounted(() => {
 })
 
 function openModal() {
+  if (isSkiparoo) return
   showModal.value = true
 }
 
@@ -138,31 +144,36 @@ function skipModal() {
   hasSkipped.value = 'true'
   showModal.value = false
   sessionSkipCount.value += 1
-  if (sessionSkipCount.value >= 3 && props.themeOverrides.common) {
-    emit('skiparoo')
-		hasSkipped.value = 'true'
-		const bgcolor = '#cb38a3';
-		const color = getComplementaryColor(bgcolor);
-		const overrides = createThemeOverrides(color);
-    const updated = {
-      ...overrides,
-      common: {
-        ...overrides.common,
-        lineHeight: props.themeOverrides.common.lineHeight,
-        fontFamily: props.themeOverrides.common.fontFamily,
-        bodyColor: bgcolor,
-      },
-    }
-    
-    document.documentElement.style.setProperty('--background-color', bgcolor)
-    document.documentElement.style.setProperty('--title', color)
-    document.documentElement.style.setProperty('--semi-title', color)
-    document.documentElement.style.setProperty('--theme-button', color)
-    document.documentElement.style.setProperty('--semi-title-decoration', `${getComplementaryColor(color)} wavy underline`)
-    
-    emit('update:themeOverrides', updated)
-    console.log('Applied stored color theme:', color)
+  if (sessionSkipCount.value >= 3) {
+    localStorage.setItem(COLOR_SKIPAROO_KEY, 'true')
+    applySkiparoo()
   }
+}
+
+function applySkiparoo() {
+  if (!props.themeOverrides.common) return
+  isSkiparoo = true
+  emit('skiparoo')
+  const bgcolor = '#cb38a3'
+  const color = getComplementaryColor(bgcolor)
+  const overrides = createThemeOverrides(color)
+  const updated = {
+    ...overrides,
+    common: {
+      ...overrides.common,
+      lineHeight: props.themeOverrides.common.lineHeight,
+      fontFamily: props.themeOverrides.common.fontFamily,
+      bodyColor: bgcolor,
+    },
+  }
+
+  document.documentElement.style.setProperty('--background-color', bgcolor)
+  document.documentElement.style.setProperty('--title', color)
+  document.documentElement.style.setProperty('--semi-title', color)
+  document.documentElement.style.setProperty('--theme-button', color)
+  document.documentElement.style.setProperty('--semi-title-decoration', `${getComplementaryColor(color)} wavy underline`)
+
+  emit('update:themeOverrides', updated)
 }
 
 function setDefault() {

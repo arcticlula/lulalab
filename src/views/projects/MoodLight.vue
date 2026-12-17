@@ -96,12 +96,43 @@ const models = ref<ICascadeCategory[]>([
           label: 'v1.0',
           isGroup: true,
           children: [
-            { key: 'ml-bottom-v1.0', label: 'Bottom', src: 'mood-light/models/assembly/lamp-bottom-v1.0.stl', colorHex: '0xff7f00' },
-            { key: 'ml-left-v1.0', label: 'Left', src: 'mood-light/models/assembly/lamp-left-v1.0.stl', colorHex: '0xff7f00' },
-            { key: 'ml-right-v1.0', label: 'Right', src: 'mood-light/models/assembly/lamp-right-v1.0.stl', colorHex: '0xff7f00' },
-            { key: 'ml-top-v1.0', label: 'Top', src: 'mood-light/models/assembly/lamp-top-v1.0.stl', colorHex: '0xff7f00' },
-            { key: 'ml-screen-v1.0', label: 'Screen', src: 'mood-light/models/assembly/lamp-screen-v1.0.stl', colorHex: '0xeeeeee', opacity: 0.9 },
-            { key: 'ml-tab-v1.0', label: 'Tab', src: 'mood-light/models/assembly/lamp-tab-v1.0.stl', colorHex: '0x00ff00' }
+            { key: 'ml-bottom-v1.0', label: 'Bottom', src: 'mood-light/models/assembly/v1.0/lamp-bottom-v1.0.stl', colorHex: '0xff7f00' },
+            { key: 'ml-left-v1.0', label: 'Left', src: 'mood-light/models/assembly/v1.0/lamp-left-v1.0.stl', colorHex: '0xff7f00' },
+            { key: 'ml-right-v1.0', label: 'Right', src: 'mood-light/models/assembly/v1.0/lamp-right-v1.0.stl', colorHex: '0xff7f00' },
+            { key: 'ml-top-v1.0', label: 'Top', src: 'mood-light/models/assembly/v1.0/lamp-top-v1.0.stl', colorHex: '0xff7f00' },
+            { key: 'ml-screen-v1.0', label: 'Screen', src: 'mood-light/models/assembly/v1.0/lamp-screen-v1.0.stl', colorHex: '0xeeeeee', opacity: 0.9 },
+            { key: 'ml-tab-v1.0', label: 'Tab', src: 'mood-light/models/assembly/v1.0/lamp-tab-v1.0.stl', colorHex: '0x00ff00' }
+          ]
+        }
+      ]
+    },
+    {
+      key: 'ml-assembly-v2.0',
+      label: 'V2.0',
+      children: [
+        {
+          key: 'ml-v2.0',
+          label: 'v2.0',
+          isGroup: true,
+          children: [
+            { key: 'ml-base-v2.0', label: 'Base', src: 'mood-light/models/assembly/v2.0/lamp-base-v2.0.glb',
+              colorHex: '0x3AA65A', explodeOffset: { x: 0, y: 0, z: -85 } }, 
+            { key: 'ml-esp32-v2.0', label: 'ESP32-C3', src: 'mood-light/models/assembly/v2.0/lamp-esp32-v2.0.glb',
+              scale: 1000, rotation: { x: 0, y: 0, z: -90 }, position: { x: -9.5, y: 16.0, z: -12.0 }, explodeOffset: { x: 0, y: 40, z: -45 } },
+            { key: 'ml-stem-v2.0', label: 'Stem', src: 'mood-light/models/assembly/v2.0/lamp-stem-v2.0.stl',
+              colorHex: '0x2D9E59', explodeOffset: { x: 0, y: 0, z: -45 } },
+            { key: 'ml-bottom-v2.0', label: 'Bottom', src: 'mood-light/models/assembly/v2.0/lamp-bottom-v2.0.stl',
+              colorHex: '0x2B2B2B', explodeOffset: { x: 31, y: 0, z: 25 } }, 
+            { key: 'ml-left-v2.0', label: 'Left', src: 'mood-light/models/assembly/v2.0/lamp-left-v2.0.stl',
+              colorHex: '0x2B2B2B', explodeOffset: { x: -25, y: 0, z: 31 } },
+            { key: 'ml-right-v2.0', label: 'Right', src: 'mood-light/models/assembly/v2.0/lamp-right-v2.0.stl',
+              colorHex: '0x2B2B2B', explodeOffset: { x: 25, y: 0, z: -31 } },
+            { key: 'ml-top-v2.0', label: 'Top', src: 'mood-light/models/assembly/v2.0/lamp-top-v2.0.stl',
+              colorHex: '0x2B2B2B', explodeOffset: { x: -31, y: 0, z: -25 } },
+            { key: 'ml-screen-v2.0', label: 'Screen', src: 'mood-light/models/assembly/v2.0/lamp-screen-v2.0.stl',
+              colorHex: '0xff7f00', opacity: 0.9, explodeOffset: { x: 0, y: -45, z: 0 } },
+            { key: 'ml-tab-v2.0', label: 'Tab', src: 'mood-light/models/assembly/v2.0/lamp-tab-v2.0.stl',
+              colorHex: '0x3AA65A', explodeOffset: { x: 0, y: 45, z: 0 } }
           ]
         }
       ]

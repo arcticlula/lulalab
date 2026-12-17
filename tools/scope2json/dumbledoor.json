@@ -1,0 +1,51 @@
+{
+  "root": "../../../dumbledoor/dumbledoor/hackaday",
+  "out": "../../public/dumb-le-door-logs/scope/build_log_1",
+  "captures": [
+    {
+      "id": "pin7-call", "src": "pin7-call.jpeg",
+      "timePerDiv": 0.004, "delay": 0.0138, "ch1": 5, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 6.4 }
+    },
+    {
+      "id": "pin7-call-cursors", "src": "pin7-call-cursors.jpeg",
+      "timePerDiv": 0.0004, "delay": 0.01358, "ch1": 5, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 5.4 },
+      "readouts": { "channel": "CH1", "cursor": "time", "cursorS": -0.01356, "cursorE": -0.01524, "cursorDt": 0.00168, "cursorFreq": 595 }
+    },
+    {
+      "id": "pin9-idle", "src": "pin9-idle.jpeg",
+      "timePerDiv": 0.002, "delay": 0, "ch1": 10, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 0 },
+      "readouts": { "channel": "CH1", "mean": 12.8, "min": 12.0, "max": 13.6 }
+    },
+    {
+      "id": "pin9-talk", "src": "pin9-talk.jpeg",
+      "timePerDiv": 0.002, "delay": 0, "ch1": 10, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 0 },
+      "readouts": { "channel": "CH1", "mean": 7.2, "min": 6.4, "max": 8.0 }
+    },
+    {
+      "id": "pin9-voice-ac", "src": "pin9-voice-ac.jpeg",
+      "timePerDiv": 0.0008, "delay": 0, "ch1": 0.2, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 0.624 },
+      "readouts": { "channel": "CH1", "cursor": "voltage", "cursorS": 0.408, "cursorE": -0.304, "cursorDv": 0.712 }
+    },
+    {
+      "id": "pin9-unlock", "src": "pin9-unlock.jpeg",
+      "timePerDiv": 0.002, "delay": 0, "ch1": 10, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 0 },
+      "readouts": { "channel": "CH1", "mean": 2.8, "min": 2.0, "max": 3.6 }
+    },
+    {
+      "id": "pin20-doorbell", "src": "pin20-doorbell.jpeg",
+      "timePerDiv": 0.0004, "delay": 0.0346, "ch1": 2, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 5.36 }
+    },
+    {
+      "id": "pin20-doorbell-first", "src": "pin20-doorbell-first.jpeg",
+      "timePerDiv": 0.008, "delay": 0.0346, "ch1": 1, "ch2": null,
+      "trigger": { "source": "CH1", "slope": "rising", "level": 5.36 }
+    }
+  ]
+}
