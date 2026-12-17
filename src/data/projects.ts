@@ -35,6 +35,7 @@ export const projectData: Project[] = [
     srcType: 'video',
     routeName: 'space-impact',
     scores: { hardware: 2, software: 3, printing: 2 },
+    hidden: true,
   },
   {
     name: 'PS1 Soundscope',
