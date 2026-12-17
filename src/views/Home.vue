@@ -1,28 +1,27 @@
 <template>
   <div class="home">
-    <section class="intro">
-      <!-- the page's name for screen readers and search; the intro itself says who this is -->
-      <n-h1 class="visually-hidden">Lulalab</n-h1>
-      <div class="avatar">
-        <picture v-if="!failedAvatarAvif">
-          <source :srcset="media.avatarAvif" type="image/avif" />
+    <div class="home-container">
+      <div class="avatar-container">
+        <n-avatar :size="250" round bordered>
+          <picture v-if="!failedAvatarAvif">
+            <source :srcset="media.avatarAvif" type="image/avif" />
+            <img
+              :src="media.avatar"
+              @error="failedAvatarAvif = true"
+              alt="Esta camisola foi roubada no labirinto :/"
+              style="width: 100%; height: 100%; object-fit: contain;"
+            />
+          </picture>
           <img
+            v-else
             :src="media.avatar"
-            width="2000"
-            height="2337"
-            @error="failedAvatarAvif = true"
             alt="Esta camisola foi roubada no labirinto :/"
+            style="width: 100%; height: 100%; object-fit: contain;"
           />
-        </picture>
-        <img
-          v-else
-          :src="media.avatar"
-          width="2000"
-          height="2337"
-          alt="Esta camisola foi roubada no labirinto :/"
-        />
+        </n-avatar>
       </div>
-      <div class="intro-text">
+      <div class="description-container">
+        <n-h1>Welcome!</n-h1>
         <n-p>
           Hey I'm Luis, a web developer and electronics enthusiast.
           This website is a showcase of my personal projects, from hardware
@@ -33,30 +32,32 @@
           or check out my <router-link to="/cv">CV</router-link>.
         </n-p>
       </div>
-    </section>
+    </div>
 
-    <section v-if="favouriteProjects.length" class="shelf favourites" aria-labelledby="favourites-title">
-      <n-h2 id="favourites-title" class="shelf-title">Favourite Projects</n-h2>
-      <div class="cards">
-        <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" />
-      </div>
-    </section>
+    <div class="shelves">
+      <section v-if="favouriteProjects.length" class="shelf favourites" aria-labelledby="favourites-title">
+        <n-h2 id="favourites-title" class="shelf-title">Favourite Projects</n-h2>
+        <div class="cards">
+          <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" />
+        </div>
+      </section>
 
-    <section class="shelf recent" :aria-labelledby="recentProjects.length ? 'recent-title' : undefined">
-      <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Recent Projects</n-h2>
-      <div v-if="recentProjects.length" class="cards">
-        <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" />
-      </div>
-      <div class="shelf-actions">
-        <router-link to="/projects" class="view-all-link">
-          View all projects <n-icon><ArrowRight /></n-icon>
-        </router-link>
-        <button type="button" class="random-btn" @click="goToRandomProject">
-          <n-icon><Shuffle /></n-icon>
-          Pick a Random Project
-        </button>
-      </div>
-    </section>
+      <section class="shelf recent" :aria-labelledby="recentProjects.length ? 'recent-title' : undefined">
+        <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Recent Projects</n-h2>
+        <div v-if="recentProjects.length" class="cards">
+          <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" />
+        </div>
+        <div class="shelf-actions">
+          <router-link to="/projects" class="view-all-link">
+            View all projects <n-icon><ArrowRight /></n-icon>
+          </router-link>
+          <button type="button" class="random-btn" @click="goToRandomProject">
+            <n-icon><Shuffle /></n-icon>
+            Pick a Random Project
+          </button>
+        </div>
+      </section>
+    </div>
 
     <div class="home-photo">
       <picture v-if="!failedPhotoAvif">
@@ -150,67 +151,57 @@ function goToRandomProject() {
 </script>
 
 <style scoped lang="sass">
-// one column: a short intro, the two shelves, then the bench photo and the footer close the page.
-// Spacing: 8 / 16 inside a group, 20 between cards, 64 between groups.
+// The avatar sits beside the intro; the shelves line up under the intro text (254px bordered avatar + 40px gap).
 .home
-  max-width: 1080px
+  --text-column: 294px
   margin: 0 auto
-  padding: 40px 0 0
+  padding: 24px 0 0
 
-.visually-hidden
-  position: absolute
-  width: 1px
-  height: 1px
-  margin: -1px
-  overflow: hidden
-  clip-path: inset(50%)
-  white-space: nowrap
-
-.intro
+.home-container
   display: flex
-  align-items: center
-  gap: 24px
+  flex-direction: row
+  gap: 40px
 
-.intro-text
-  max-width: 65ch
+.avatar-container
+  flex: 0 0 auto
+  display: flex
+  justify-content: center
+  align-items: center
+
+  :deep(.n-avatar__text)
+    transform: translateX(-50%) translateY(-40%) scale(2) !important
+
+.description-container
+  flex: 1
+  display: flex
+  flex-direction: column
+  justify-content: center
+
+  .n-h1
+    margin-bottom: 16px
 
   .n-p
     font-size: 1.1em
-    line-height: 1.6
-    text-align: left
-    text-wrap: pretty
-    hyphens: manual
-    &:last-child
-      margin-bottom: 0
+    text-align: justify
+    hyphens: auto
 
-  // links in the prose: the accent, underlined so colour isn't the only cue
   .n-p a
-    color: var(--semi-title)
+    text-decoration: none
+    color: #58a6ff
     font-weight: bold
-    text-decoration: underline
-    text-decoration-thickness: 1px
-    text-underline-offset: 4px
-    transition: text-decoration-thickness 0.2s
+    transition: text-decoration 0.2s
     &:hover
-      text-decoration-thickness: 2px
+      text-decoration: underline
 
-.avatar
-  flex: 0 0 auto
-  width: 80px
-  aspect-ratio: 1
-  border-radius: 50%
-  overflow: hidden
-  border: 1px solid rgba(255, 255, 255, 0.12)
-  img
-    display: block
-    width: 100%
-    height: 100%
-    object-fit: cover
-    object-position: 50% 30%
+// cards stop growing at about 350px each
+.shelves
+  max-width: 1080px
+  margin: 40px 0 0 var(--text-column)
 
 .shelf
   container-type: inline-size
-  margin-top: 64px
+  & + &
+    margin-top: 48px
 
 .shelf-title
   margin: 0 0 16px
@@ -250,7 +241,7 @@ function goToRandomProject() {
     color: var(--semi-title)
 
 .home-footer
-  margin-top: 48px
+  margin: 48px 0 0 var(--text-column)
   padding: 24px 0 32px
   border-top: 1px solid rgba(255, 255, 255, 0.08)
   color: #a8a8a8
@@ -327,24 +318,24 @@ function goToRandomProject() {
   .view-all-link, .random-btn
     min-height: 44px
 
-// the site's phone base is 12px; the home page reads at 14px, and the intro at 15px
+// the site's phone base is 12px; the cards and the footer read at 14px
 @media (max-width: 639px)
   .home
     padding: 16px 0
+
+  .shelves, .home-footer
     font-size: 14px
 
-  .intro
-    align-items: flex-start
-    gap: 16px
+  .home-container
+    flex-direction: column
+    align-items: center
+    gap: 24px
 
-  .avatar
-    width: 56px
+  .shelves
+    margin: 40px 0 0
 
-  .intro-text .n-p
-    font-size: 15px
-
-  .shelf
-    margin-top: 48px
+  .home-footer
+    margin-left: 0
 
   // bleeds past the 16px page margin to the screen edges
   .home-photo
