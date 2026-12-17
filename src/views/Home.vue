@@ -49,9 +49,6 @@
             <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" />
           </div>
           <div class="shelf-actions">
-            <router-link to="/projects" class="view-all-link">
-              View all projects <n-icon><ArrowRight /></n-icon>
-            </router-link>
             <button type="button" class="random-btn" @click="goToRandomProject">
               <n-icon><Shuffle /></n-icon>
               Pick a Random Project
@@ -88,7 +85,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { ArrowRight, Cafe, Email, Idea, LogoGithub, Shuffle } from '@vicons/carbon';
+import { Cafe, Email, Idea, LogoGithub, Shuffle } from '@vicons/carbon';
 import { projectData, type Project } from '../data/projects';
 import { useFound } from '../composables/useFound';
 import { showNotes } from '../data/notes';
@@ -236,32 +233,8 @@ function goToRandomProject() {
 
 .shelf-actions
   display: flex
-  flex-wrap: wrap
-  align-items: center
-  justify-content: space-between
-  gap: 16px
+  justify-content: center
   margin-top: 24px
-
-// secondary links stay neutral and take the accent on hover
-// both actions sit over the bright bench, so they get the cards' glass as a pill
-.view-all-link, .random-btn
-  display: inline-flex
-  align-items: center
-  gap: 6px
-  padding: 6px 14px
-  border-radius: 999px
-  border: 1px solid rgba(255, 255, 255, 0.08)
-  background: var(--card-bg)
-  backdrop-filter: var(--card-backdrop)
-  font-weight: bold
-
-.view-all-link
-  text-decoration: none
-  color: #cecece
-  transition: color 0.2s, border-color 0.2s
-  &:hover
-    color: var(--semi-title)
-    border-color: color-mix(in srgb, var(--semi-title) 70%, transparent)
 
 // overlaps the photo's bottom edge, which is dark desk fading out
 .home-footer
@@ -291,7 +264,16 @@ function goToRandomProject() {
     margin-right: 6px
     vertical-align: -0.15em
 
+// sits over the bench, so it gets the cards' glass as a pill
 .random-btn
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  padding: 6px 14px
+  border-radius: 999px
+  border: 1px solid rgba(255, 255, 255, 0.08)
+  background: var(--card-bg)
+  backdrop-filter: var(--card-backdrop)
   color: var(--semi-title)
   font: inherit
   font-weight: bold
@@ -335,9 +317,9 @@ function goToRandomProject() {
     opacity: 1
     filter: drop-shadow(0 0 6px var(--semi-title))
 
-// touch: 44px to hit for the two actions under the shelves
+// touch: 44px to hit for the random button
 @media (pointer: coarse)
-  .view-all-link, .random-btn
+  .random-btn
     min-height: 44px
     padding-block: 0
 
