@@ -48,7 +48,9 @@ const failedAvif = ref(false);
   height: 100%
   border-radius: 12px
   overflow: hidden
-  background: rgba(255, 255, 255, 0.03)
+  // a page can set a fill and a backdrop filter for cards placed over a picture
+  background: var(--card-bg, rgba(255, 255, 255, 0.03))
+  backdrop-filter: var(--card-backdrop, none)
   border: 1px solid rgba(255, 255, 255, 0.08)
   color: inherit
   text-decoration: none

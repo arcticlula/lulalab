@@ -34,40 +34,42 @@
       </div>
     </div>
 
-    <div class="shelves">
-      <section v-if="favouriteProjects.length" class="shelf favourites" aria-labelledby="favourites-title">
-        <n-h2 id="favourites-title" class="shelf-title">Favourite Projects</n-h2>
-        <div class="cards">
-          <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" />
-        </div>
-      </section>
+    <div class="workbench">
+      <div class="shelves">
+        <section v-if="favouriteProjects.length" class="shelf favourites" aria-labelledby="favourites-title">
+          <n-h2 id="favourites-title" class="shelf-title">Favourite Projects</n-h2>
+          <div class="cards">
+            <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" />
+          </div>
+        </section>
 
-      <section class="shelf recent" :aria-labelledby="recentProjects.length ? 'recent-title' : undefined">
-        <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Recent Projects</n-h2>
-        <div v-if="recentProjects.length" class="cards">
-          <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" />
-        </div>
-        <div class="shelf-actions">
-          <router-link to="/projects" class="view-all-link">
-            View all projects <n-icon><ArrowRight /></n-icon>
-          </router-link>
-          <button type="button" class="random-btn" @click="goToRandomProject">
-            <n-icon><Shuffle /></n-icon>
-            Pick a Random Project
-          </button>
-        </div>
-      </section>
-    </div>
+        <section class="shelf recent" :aria-labelledby="recentProjects.length ? 'recent-title' : undefined">
+          <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Recent Projects</n-h2>
+          <div v-if="recentProjects.length" class="cards">
+            <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" />
+          </div>
+          <div class="shelf-actions">
+            <router-link to="/projects" class="view-all-link">
+              View all projects <n-icon><ArrowRight /></n-icon>
+            </router-link>
+            <button type="button" class="random-btn" @click="goToRandomProject">
+              <n-icon><Shuffle /></n-icon>
+              Pick a Random Project
+            </button>
+          </div>
+        </section>
+      </div>
 
-    <div class="home-photo">
-      <picture v-if="!failedPhotoAvif">
-        <source :srcset="media.benchAvif" type="image/avif" />
-        <img :src="media.bench" width="3000" height="2000" alt="My workbench" @error="failedPhotoAvif = true" />
-      </picture>
-      <img v-else :src="media.bench" width="3000" height="2000" alt="My workbench" />
-      <router-link v-if="showNotes" to="/ideas" class="bulb" aria-label="Ideas" title="ideas" @click="markIdeasFound">
-        <n-icon><Idea /></n-icon>
-      </router-link>
+      <div class="home-photo">
+        <picture v-if="!failedPhotoAvif">
+          <source :srcset="media.benchAvif" type="image/avif" />
+          <img :src="media.bench" width="3000" height="2000" alt="My workbench" @error="failedPhotoAvif = true" />
+        </picture>
+        <img v-else :src="media.bench" width="3000" height="2000" alt="My workbench" />
+        <router-link v-if="showNotes" to="/ideas" class="bulb" aria-label="Ideas" title="ideas" @click="markIdeasFound">
+          <n-icon><Idea /></n-icon>
+        </router-link>
+      </div>
     </div>
 
     <footer class="home-footer">
@@ -193,8 +195,20 @@ function goToRandomProject() {
     &:hover
       text-decoration: underline
 
+// The bench photo lies behind the shelves: the cards cover its dark upper part (the parts bins)
+// and the bench shows below them. The photo is 3:2 and as wide as the page, so the room left
+// under the shelves for its lower 42% is 0.42 / 1.5 = 28% of the width.
+.workbench
+  position: relative
+  padding-bottom: 28%
+  // a dark glass fill, so card text stays readable over the photo
+  --card-bg: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)), color-mix(in srgb, var(--background-color) 82%, transparent)
+  --card-backdrop: blur(6px)
+
 // cards stop growing at about 350px each
 .shelves
+  position: relative
+  z-index: 1
   max-width: 1080px
   margin: 40px 0 0 var(--text-column)
 
@@ -229,19 +243,31 @@ function goToRandomProject() {
   margin-top: 24px
 
 // secondary links stay neutral and take the accent on hover
-.view-all-link
+// both actions sit over the bright bench, so they get the cards' glass as a pill
+.view-all-link, .random-btn
   display: inline-flex
   align-items: center
   gap: 6px
+  padding: 6px 14px
+  border-radius: 999px
+  border: 1px solid rgba(255, 255, 255, 0.08)
+  background: var(--card-bg)
+  backdrop-filter: var(--card-backdrop)
+  font-weight: bold
+
+.view-all-link
   text-decoration: none
   color: #cecece
-  font-weight: bold
-  transition: color 0.2s
+  transition: color 0.2s, border-color 0.2s
   &:hover
     color: var(--semi-title)
+    border-color: color-mix(in srgb, var(--semi-title) 70%, transparent)
 
+// overlaps the photo's bottom edge, which is dark desk fading out
 .home-footer
-  margin: 48px 0 0 var(--text-column)
+  position: relative
+  z-index: 1
+  margin: -5% 0 0 var(--text-column)
   padding: 24px 0 32px
   border-top: 1px solid rgba(255, 255, 255, 0.08)
   color: #a8a8a8
@@ -266,12 +292,6 @@ function goToRandomProject() {
     vertical-align: -0.15em
 
 .random-btn
-  display: inline-flex
-  align-items: center
-  gap: 6px
-  padding: 0
-  border: 0
-  background: none
   color: var(--semi-title)
   font: inherit
   font-weight: bold
@@ -283,24 +303,26 @@ function goToRandomProject() {
     transition: none
 
 // The photo's dark edges don't match the page, so they fade out instead of ending in a box.
-// It keeps its 3:2 shape (the bulb is placed in % of it) and narrows so it is never taller than 65% of the window.
+// The mask is on the image only, so the bulb can sit above the shelves.
 .home-photo
-  position: relative
-  width: min(100%, 65vh * 1.5)
-  margin: 80px auto 0
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent)
-  mask-composite: intersect
+  position: absolute
+  left: 0
+  right: 0
+  bottom: 0
 
   img
     display: block
     width: 100%
     height: auto
     aspect-ratio: 3 / 2
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 45%, #000 88%, transparent)
+    mask-composite: intersect
 
 // Hangs under the magnifier lamp's ring as if it were the lamp's bulb, barely visible until hovered.
 // Placed in % of the photo, which is never cropped (3:2 source shown at 3:2).
 .bulb
   position: absolute
+  z-index: 2
   left: 29.3%
   top: 27.6%
   transform: translateX(-50%)
@@ -317,6 +339,7 @@ function goToRandomProject() {
 @media (pointer: coarse)
   .view-all-link, .random-btn
     min-height: 44px
+    padding-block: 0
 
 // the site's phone base is 12px; the cards and the footer read at 14px
 @media (max-width: 639px)
@@ -337,8 +360,12 @@ function goToRandomProject() {
   .home-footer
     margin-left: 0
 
-  // bleeds past the 16px page margin to the screen edges
+  // bleeds past the 16px page margin to the screen edges, so it is 32px wider than the page.
+  // The two actions stack here, so the shelves stop at half the photo's height to leave the bench clear.
+  .workbench
+    padding-bottom: calc((100% + 32px) / 3)
+
   .home-photo
-    width: auto
-    margin: 56px -16px 0
+    left: -16px
+    right: -16px
 </style>

@@ -11,10 +11,10 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 - *reverted* [page heading (line 24)](src/views/Home.vue#L24): briefly "Lulalab", now back to your own "Welcome!". Nothing to review here.
 - *reverted* [intro, second sentence (line 27)](src/views/Home.vue#L27): briefly "Lately that means taking old consoles and phones apart…", now back to your own "This website is a showcase of my personal projects, from hardware tinkering to full-stack web applications." Nothing to review here.
 - *removed* [intro, coffee sentence (line 32)](src/views/Home.vue#L32): "If something here helped you out or you want to see more content, you can always buy me a coffee ☕" left the intro. The paragraph now ends at "…or check out my CV."
-- *rewrite* [footer, coffee line (line 79)](src/views/Home.vue#L79): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
-- *new* [footer, contact line (line 75)](src/views/Home.vue#L75): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
-- *rewrite* [link under the shelves (line 52)](src/views/Home.vue#L52): "View all →" → "View all projects", with an arrow icon instead of the → character.
-- *rewrite* [random button (line 56)](src/views/Home.vue#L56): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
+- *rewrite* [footer, coffee line (line 81)](src/views/Home.vue#L81): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
+- *new* [footer, contact line (line 77)](src/views/Home.vue#L77): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
+- *rewrite* [link under the shelves (line 53)](src/views/Home.vue#L53): "View all →" → "View all projects", with an arrow icon instead of the → character.
+- *rewrite* [random button (line 57)](src/views/Home.vue#L57): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
 
 ### [App.vue](src/App.vue)
 
