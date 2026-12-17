@@ -20,15 +20,13 @@
         <n-h1 class="home-title">Lulalab</n-h1>
       </div>
       <n-p>
-        Hey I'm Luis, a web developer and electronics enthusiast. 
-        This website is a showcase of my personal projects, from hardware 
-        tinkering to full-stack web applications.
+        Hey I'm Luis, a web developer and electronics enthusiast.
+        Lately that means taking old consoles and phones apart to see how they tick,
+        then building boards and web apps around what I find.
       </n-p>
       <n-p>
-        Feel free to browse my <router-link to="/projects">projects</router-link> 
+        Feel free to browse my <router-link to="/projects">projects</router-link>
         or check out my <router-link to="/cv">CV</router-link>.
-        If something here helped you out or you want to see more content, you can always
-        <a href="https://buymeacoffee.com/lulalab" target="_blank" rel="noopener">buy me a coffee</a> ☕
       </n-p>
     </section>
 
@@ -45,9 +43,12 @@
         <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" size="compact" />
       </div>
       <div class="shelf-actions">
-        <router-link to="/projects" class="view-all-link">View all →</router-link>
+        <router-link to="/projects" class="view-all-link">
+          View all projects <n-icon><ArrowRight /></n-icon>
+        </router-link>
         <n-button text type="warning" @click="goToRandomProject" class="random-btn">
-          Pick a Random Project 🎲
+          <template #icon><n-icon><Shuffle /></n-icon></template>
+          Pick a Random Project
         </n-button>
       </div>
     </section>
@@ -61,13 +62,24 @@
         <n-icon><Idea /></n-icon>
       </router-link>
     </div>
+
+    <footer class="home-footer">
+      <p>
+        Say hi at <a href="mailto:lula.sousa@gmail.com"><n-icon><Email /></n-icon>lula.sousa@gmail.com</a>,
+        or find my code on <a href="https://github.com/arcticlula" target="_blank" rel="noopener"><n-icon><LogoGithub /></n-icon>GitHub</a>.
+      </p>
+      <p>
+        If something here helped you out or you want to see more content, you can always
+        <a href="https://buymeacoffee.com/lulalab" target="_blank" rel="noopener"><n-icon><Cafe /></n-icon>buy me a coffee</a>.
+      </p>
+    </footer>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { Idea } from '@vicons/carbon';
+import { ArrowRight, Cafe, Email, Idea, LogoGithub, Shuffle } from '@vicons/carbon';
 import { projectData, type Project } from '../data/projects';
 import { useFound } from '../composables/useFound';
 import { showNotes } from '../data/notes';
@@ -131,7 +143,7 @@ function goToRandomProject() {
   padding: 24px 0 0
   display: grid
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
-  grid-template-areas: "intro photo" "favourites favourites" "recent recent"
+  grid-template-areas: "intro photo" "favourites favourites" "recent recent" "footer footer"
   column-gap: 48px
 
 .intro
@@ -225,12 +237,36 @@ function goToRandomProject() {
   margin-top: 24px
 
 .view-all-link
+  display: inline-flex
+  align-items: center
+  gap: 6px
   text-decoration: none
   color: #888
   font-weight: bold
   transition: color 0.2s
   &:hover
     color: #58a6ff
+
+.home-footer
+  grid-area: footer
+  margin-top: 64px
+  padding: 24px 0 32px
+  border-top: 1px solid rgba(255, 255, 255, 0.08)
+  color: #a8a8a8
+  p
+    margin: 0
+    max-width: 75ch
+  p + p
+    margin-top: 8px
+  a
+    display: inline-flex
+    align-items: center
+    gap: 6px
+    color: #cecece
+    font-weight: bold
+    text-decoration: none
+    &:hover
+      color: #58a6ff
 
 .random-btn
   font-weight: bold
@@ -271,7 +307,7 @@ function goToRandomProject() {
 @media (max-width: 899px)
   .home
     grid-template-columns: minmax(0, 1fr)
-    grid-template-areas: "intro" "favourites" "recent" "photo"
+    grid-template-areas: "intro" "favourites" "recent" "photo" "footer"
 
   .home-photo
     margin-top: 64px
