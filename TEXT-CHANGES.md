@@ -22,6 +22,7 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 
 - *rewrite* [Plant Sniffer, status (line 144)](src/data/projects.ts#L144): "Completed" → "Proof of Concept", as you asked on the call.
 - *rewrite* [Goalie Rotation Timer, status (line 178)](src/data/projects.ts#L178): "Prototype" → "Proof of Concept", a new status, as you asked on the call.
+- *rewrite* [Foosball Goal Counter, status (line 188)](src/data/projects.ts#L188): "Prototype" → "Proof of Concept", as you asked on the call.
 
 ### [App.vue](src/App.vue)
 

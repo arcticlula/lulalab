@@ -185,7 +185,7 @@ export const projectData: Project[] = [
     date: '2021-04-08',
     keywords: ['Hardware', 'Software', 'Sensors', 'Sports', '3D Modeling'],
     description: 'An automated foosball goal counter that detects and logs goals using a physical ramp with a sensor assembly, displaying scores in real time.',
-    status: 'Prototype',
+    status: 'Proof of Concept',
     src: 'foosball-goal-counter/videos/cover.mp4',
     srcType: 'video',
     routeName: 'foosball-goal-counter',
