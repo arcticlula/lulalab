@@ -69,12 +69,9 @@ const sessionSkipCount = ref(0)
 let isSkiparoo = false
 
 onMounted(() => {
-  console.log('ColorPickerModal mounted', hasVisited.value, hasSkipped.value)
-
   if (localStorage.getItem(COLOR_SKIPAROO_KEY)) {
     applySkiparoo()
   } else if (hasVisited.value) {
-    console.log('User has already selected a color:', hasVisited.value)
     applyColorTheme(hasVisited.value)
   } else {
     applyColorTheme();
@@ -90,7 +87,6 @@ function selectColor(color: string) {
   localStorage.setItem(COLOR_FIRST_KEY, color)
   hasVisited.value = color
   showModal.value = false
-  console.log('Selected color:', color)
   applyColorTheme(color)
 }
 
@@ -119,7 +115,6 @@ function applyColorTheme(color?: string) {
     document.documentElement.style.setProperty('--semi-title-decoration', `${getComplementaryColor(color)} wavy underline`)
     
     emit('update:themeOverrides', updated)
-    console.log('Applied stored color theme:', color)
   }
   else {
     const defaultColor = '#63e2b7'

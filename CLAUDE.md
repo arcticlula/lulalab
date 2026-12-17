@@ -29,7 +29,7 @@ There is no linter and no test suite. The type check is the only static check. `
 
 - In `src/router/index.ts`, every project page is a child route of `/projects`. `Projects.vue` renders the listing (tree/grid toggle, keyword filter) only when `$route.name === 'projects'`. On a child route it renders just its `<router-view>`.
 - `route.meta.background` selects a background from `backgroundDefinitions` in `App.vue`.
-- `App.vue` wraps the app in `n-config-provider` with `darkTheme` plus the overrides from `src/themes/custom.ts`. On a first visit, `ColorPickerModal` asks for an accent color and saves it in localStorage. It writes CSS custom properties (`--title`, `--semi-title`, `--theme-button`, `--background-color`) on `:root`, and the global `.squid-*` classes in `src/style.sass` read them. Page headings use `squid-semi-title`, secondary inline text uses `squid-text-alt`, and so on. Don't hardcode accent colors.
+- `App.vue` wraps the app in `n-config-provider` with `darkTheme` plus the overrides from `src/themes/custom.ts`. The colour button in the header opens `ColorPickerModal`, which saves the picked accent color in localStorage (it does not open by itself on a first visit). It writes CSS custom properties (`--title`, `--semi-title`, `--theme-button`, `--background-color`) on `:root`, and the global `.squid-*` classes in `src/style.sass` read them. Page headings use `squid-semi-title`, secondary inline text uses `squid-text-alt`, and so on. Don't hardcode accent colors.
 - Mobile breakpoints: 800px in the SASS media queries, 768px in `useMobileDetection`. `CVWrapper` switches between `CV.vue` and `CVResponsive.vue` with CSS. Both read `src/data/cv.ts`.
 
 ### Adding a project

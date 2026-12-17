@@ -50,10 +50,10 @@
         <router-link to="/projects" class="view-all-link">
           View all projects <n-icon><ArrowRight /></n-icon>
         </router-link>
-        <n-button text type="warning" @click="goToRandomProject" class="random-btn">
-          <template #icon><n-icon><Shuffle /></n-icon></template>
+        <button type="button" class="random-btn" @click="goToRandomProject">
+          <n-icon><Shuffle /></n-icon>
           Pick a Random Project
-        </n-button>
+        </button>
       </div>
     </section>
 
@@ -175,13 +175,16 @@ function goToRandomProject() {
     &:last-child
       margin-bottom: 0
 
+  // links in the prose: the accent, underlined so colour isn't the only cue
   .n-p a
-    text-decoration: none
-    color: #58a6ff
+    color: var(--semi-title)
     font-weight: bold
-    transition: text-decoration 0.2s
+    text-decoration: underline
+    text-decoration-thickness: 1px
+    text-underline-offset: 4px
+    transition: text-decoration-thickness 0.2s
     &:hover
-      text-decoration: underline
+      text-decoration-thickness: 2px
 
 .intro-head
   display: flex
@@ -257,16 +260,17 @@ function goToRandomProject() {
   gap: 16px
   margin-top: 24px
 
+// secondary links stay neutral and take the accent on hover
 .view-all-link
   display: inline-flex
   align-items: center
   gap: 6px
   text-decoration: none
-  color: #888
+  color: #cecece
   font-weight: bold
   transition: color 0.2s
   &:hover
-    color: #58a6ff
+    color: var(--semi-title)
 
 .home-footer
   grid-area: footer
@@ -282,20 +286,34 @@ function goToRandomProject() {
   p + p
     margin-top: 8px
   a
-    display: inline-flex
-    align-items: center
-    gap: 6px
     color: #cecece
     font-weight: bold
     text-decoration: none
+    white-space: nowrap
+    transition: color 0.2s
     &:hover
-      color: #58a6ff
+      color: var(--semi-title)
+  // inline with the text, sitting on its baseline like a letter
+  .n-icon
+    margin-right: 6px
+    vertical-align: -0.15em
 
 .random-btn
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  padding: 0
+  border: 0
+  background: none
+  color: var(--semi-title)
+  font: inherit
   font-weight: bold
+  cursor: pointer
   transition: transform 0.2s
   &:hover
     transform: scale(1.05)
+  @media (prefers-reduced-motion: reduce)
+    transition: none
 
 // The photo's dark edges don't match the page, so they fade out instead of ending in a box
 .home-photo

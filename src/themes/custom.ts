@@ -18,7 +18,6 @@ export function createThemeOverrides(primaryColor: string): GlobalThemeOverrides
     
     const primaryColorHover = createHoverColor(primaryColor);
     const primaryColorPressed = createPressedColor(primaryColor);
-    console.log('Generated theme colors:', { primaryColor, primaryColorHover, primaryColorPressed });
     return {
         common: {
         primaryColor,

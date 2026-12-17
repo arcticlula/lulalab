@@ -8,13 +8,13 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 
 ### [Home.vue](src/views/Home.vue)
 
-- *rewrite* [page heading (line 20)](src/views/Home.vue#L20): "Welcome!" → "Lulalab". The critique found the site's name nowhere on its home page.
-- *rewrite* [intro, second sentence (line 24)](src/views/Home.vue#L24): "This website is a showcase of my personal projects, from hardware tinkering to full-stack web applications." → "Lately that means taking old consoles and phones apart to see how they tick, then building boards and web apps around what I find." Drawn from the Space Impact (Nokia firmware), PS1 Soundscope (PS1 BIOS) and PS2 Multi-Tappy descriptions. Your first sentence is unchanged.
-- *removed* [intro, coffee sentence (line 29)](src/views/Home.vue#L29): "If something here helped you out or you want to see more content, you can always buy me a coffee ☕" left the intro. The paragraph now ends at "…or check out my CV."
-- *rewrite* [footer, coffee line (line 72)](src/views/Home.vue#L72): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
-- *new* [footer, contact line (line 68)](src/views/Home.vue#L68): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
-- *rewrite* [link under the shelves (line 47)](src/views/Home.vue#L47): "View all →" → "View all projects", with an arrow icon instead of the → character.
-- *rewrite* [random button (line 51)](src/views/Home.vue#L51): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
+- *rewrite* [page heading (line 24)](src/views/Home.vue#L24): "Welcome!" → "Lulalab". The critique found the site's name nowhere on its home page.
+- *rewrite* [intro, second sentence (line 28)](src/views/Home.vue#L28): "This website is a showcase of my personal projects, from hardware tinkering to full-stack web applications." → "Lately that means taking old consoles and phones apart to see how they tick, then building boards and web apps around what I find." Drawn from the Space Impact (Nokia firmware), PS1 Soundscope (PS1 BIOS) and PS2 Multi-Tappy descriptions. Your first sentence is unchanged.
+- *removed* [intro, coffee sentence (line 33)](src/views/Home.vue#L33): "If something here helped you out or you want to see more content, you can always buy me a coffee ☕" left the intro. The paragraph now ends at "…or check out my CV."
+- *rewrite* [footer, coffee line (line 77)](src/views/Home.vue#L77): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
+- *new* [footer, contact line (line 73)](src/views/Home.vue#L73): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
+- *rewrite* [link under the shelves (line 51)](src/views/Home.vue#L51): "View all →" → "View all projects", with an arrow icon instead of the → character.
+- *rewrite* [random button (line 55)](src/views/Home.vue#L55): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
 
 ### [App.vue](src/App.vue)
 
@@ -26,8 +26,8 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 
 ### [index.html](index.html)
 
-- *new* [page description, also the link preview text (line 8)](index.html#L8): "Luis's hardware and software projects: console boards, embedded firmware, 3D printing and web apps, with build logs and a CV."
-- *new* [link preview image description (line 17)](index.html#L17): "Luis's electronics workbench". The preview image is the bench photo from the home page.
+- *new* [page description, also the link preview text (line 11)](index.html#L11): "Luis's hardware and software projects: console boards, embedded firmware, 3D printing and web apps, with build logs and a CV."
+- *new* [link preview image description (line 20)](index.html#L20): "Luis's electronics workbench". The preview image is the bench photo from the home page.
 
 ## 2026-12-16
 
