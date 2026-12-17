@@ -10,17 +10,39 @@
 
     <div class="content-wrapper">
       <n-flex class="top-bar" justify="center">
-        <n-flex class="header" justify="center">
-          <router-link to="/"><n-button text>Home</n-button></router-link> |
-          <router-link to="/projects"><n-button text>Projects</n-button></router-link> |
-          <router-link to="/logs"><n-button text>Logs</n-button></router-link> |
-          <router-link to="/cv"><n-button text>CV</n-button></router-link>
-          <!-- | <router-link to="/about"><n-button text>Acerca</n-button></router-link> -->
-        </n-flex>
+        <nav class="header" aria-label="Main">
+          <!-- one link per page, styled as Naive's text button; the separators are drawn in CSS -->
+          <router-link
+            v-for="link in navLinks"
+            :key="link.to"
+            :to="link.to"
+            custom
+            v-slot="{ href, navigate, isActive, isExactActive }"
+          >
+            <n-button
+              tag="a"
+              text
+              :href="href"
+              class="nav-link"
+              :class="{ current: link.to === '/' ? isExactActive : isActive }"
+              :aria-current="(link.to === '/' ? isExactActive : isActive) ? 'page' : undefined"
+              @click="navigate"
+            >
+              {{ link.label }}
+            </n-button>
+          </router-link>
+        </nav>
 
-        <n-icon v-if="!userIsSkiparoo" class="theme-button" @click="openModal">
-            <ColorSwitch />
-        </n-icon>
+        <button
+          v-if="!userIsSkiparoo"
+          type="button"
+          class="theme-button"
+          aria-label="Change the accent colour"
+          title="Change the accent colour"
+          @click="openModal"
+        >
+          <n-icon><ColorSwitch /></n-icon>
+        </button>
 
         <div v-if="showNotes" class="header-extras">
           <GlowLink v-if="rantsFound" to="/rants" label="rants" :off="MegaphoneLoud20Regular" :on="MegaphoneLoud20Filled" />
@@ -28,9 +50,9 @@
           <GlowLink v-if="ideasFound" to="/ideas" label="ideas" :off="Lightbulb20Regular" :on="Lightbulb20Filled" />
         </div>
       </n-flex>
-      <div class="body">
+      <main class="body">
         <router-view />
-      </div>
+      </main>
     </div>
 
     <ColorPickerModal :theme-overrides="themeOverrides" @update:theme-overrides="pickedOverrides = $event" @skiparoo="handleSkiparoo" ref="colorPickerRef"/>
@@ -93,6 +115,13 @@ const themeOverrides = computed<GlobalThemeOverrides>(() => {
     },
   }
 })
+
+const navLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/logs', label: 'Logs' },
+  { to: '/cv', label: 'CV' },
+]
 
 const route = useRoute()
 const { found: ideasFound } = useFound('ideas')
@@ -165,6 +194,8 @@ function handleSkiparoo() {
   pointer-events: none
   animation: interlace 0.01s infinite
   background-image: repeating-linear-gradient(to bottom, var(--background-color), var(--background-color) var(--scanline), var(--semi-title) var(--scanline), var(--semi-title) calc(var(--scanline) * 2))
+  @media (prefers-reduced-motion: reduce)
+    animation: none
 
 .background-layer
   position: absolute
@@ -181,9 +212,34 @@ function handleSkiparoo() {
   margin: 16px 32px
 
 .header
+  --nav-gap: 32px
+  display: flex
+  justify-content: center
+  align-items: center
+  gap: var(--nav-gap)
   padding: 16px
-  > *
-    margin: 0 16px
+
+.nav-link
+  position: relative
+  padding: 0 4px
+  // a thin bar centred in the gap between links, drawn so screen readers don't read out a "|"
+  & + &::before
+    content: ""
+    position: absolute
+    left: calc(var(--nav-gap) / -2 - 0.5px)
+    top: 50%
+    width: 1px
+    height: 1em
+    transform: translateY(-50%)
+    background: currentColor
+    opacity: 0.35
+
+// the page you're on, in the accent colour and underlined
+.nav-link.current
+  color: var(--semi-title)
+  text-decoration: underline
+  text-decoration-thickness: 1px
+  text-underline-offset: 6px
 
 .top-bar
   position: relative
@@ -207,21 +263,31 @@ function handleSkiparoo() {
   &:hover
     color: var(--semi-title)
 
+// 32px to hit, with the 14px icon in the middle
 .theme-button
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 32px
+  height: 32px
+  margin-left: -8px
+  padding: 0
+  border: 0
+  border-radius: 6px
+  background: none
   color: var(--theme-button)
-  align-self: center
-  margin-top: 1px
-  :hover
-    cursor: pointer
-    color: var(--theme-button)
+  font-size: 14px
+  cursor: pointer
+  transition: background-color 0.2s
+  &:hover
+    background: rgba(255, 255, 255, 0.08)
 
 @media (max-width: 800px)
   .body
     margin: 8px 16px
   .header
-    padding: 8px 0 !important
-    > *
-      margin: 0 12px
+    --nav-gap: 24px
+    padding: 8px 0
   .header-extras
     right: 16px
     font-size: 16px

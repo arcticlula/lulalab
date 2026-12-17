@@ -1,10 +1,12 @@
 <template>
   <n-modal v-model:show="showModal" preset="card" style="max-width: 600px;" title="Pick a color you like!" :auto-focus="false" :closable="false">
     <div class="color-grid">
-      <div
+      <button
         v-for="color in colors"
         :key="color"
+        type="button"
         class="color-square"
+        :aria-label="`Use ${color} as the accent colour`"
         :style="{ backgroundColor: color }"
         @click="selectColor(color)"
       />
@@ -197,6 +199,7 @@ defineExpose({
 
 .color-square
   aspect-ratio: 1
+  padding: 0
   border-radius: 8px
   cursor: pointer
   transition: transform 0.2s, box-shadow 0.2s

@@ -58,6 +58,7 @@ declare module 'vue' {
     NTooltip: typeof import('naive-ui')['NTooltip']
     NTree: typeof import('naive-ui')['NTree']
     NUl: typeof import('naive-ui')['NUl']
+    ProjectCard: typeof import('./src/components/ProjectCard.vue')['default']
     ProjectTemplate: typeof import('./src/components/ProjectTemplate.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

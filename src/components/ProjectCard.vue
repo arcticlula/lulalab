@@ -1,5 +1,12 @@
 <template>
-  <router-link :to="{ name: project.routeName }" class="project-card" :class="[size, { favourite: project.favourite }]">
+  <!-- named by the project, described by its date and description, not read out as one long link -->
+  <router-link
+    :to="{ name: project.routeName }"
+    class="project-card"
+    :class="[size, { favourite: project.favourite }]"
+    :aria-labelledby="`card-${project.routeName}-name`"
+    :aria-describedby="`card-${project.routeName}-date card-${project.routeName}-desc`"
+  >
     <div class="card-media">
       <template v-if="project.srcType === 'image'">
         <picture v-if="!failedAvif">
@@ -15,9 +22,9 @@
       </template>
     </div>
     <div class="card-body">
-      <span class="card-name squid-title">{{ project.name }}</span>
-      <span class="card-date">{{ formatMonthYear(project.date) }}</span>
-      <p class="card-desc">{{ project.description }}</p>
+      <h3 :id="`card-${project.routeName}-name`" class="card-name squid-title">{{ project.name }}</h3>
+      <span :id="`card-${project.routeName}-date`" class="card-date">{{ formatMonthYear(project.date) }}</span>
+      <p :id="`card-${project.routeName}-desc`" class="card-desc">{{ project.description }}</p>
     </div>
   </router-link>
 </template>
@@ -56,6 +63,10 @@ const failedAvif = ref(false);
   filter: brightness(0.82) saturate(0.85)
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease-out
 
+.project-card:focus-visible
+  outline: 2px solid var(--semi-title)
+  outline-offset: 3px
+
 .project-card:hover, .project-card:focus-visible
   border-color: color-mix(in srgb, var(--semi-title) 70%, transparent)
   .card-media img, .card-media video
@@ -88,7 +99,10 @@ const failedAvif = ref(false);
   padding: 16px 20px 20px
 
 .card-name
+  margin: 0
   font-size: 1.15em
+  line-height: 1.3
+  overflow-wrap: anywhere
 
 .card-date
   font-size: 0.9em

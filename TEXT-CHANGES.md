@@ -16,6 +16,14 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 - *rewrite* [link under the shelves (line 47)](src/views/Home.vue#L47): "View all →" → "View all projects", with an arrow icon instead of the → character.
 - *rewrite* [random button (line 51)](src/views/Home.vue#L51): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
 
+### [App.vue](src/App.vue)
+
+- *new* [colour button, screen-reader label and tooltip (line 40)](src/App.vue#L40): "Change the accent colour". The button was an unlabeled icon.
+
+### [ColorPickerModal.vue](src/components/ColorPickerModal.vue)
+
+- *new* [colour squares, screen-reader labels (line 9)](src/components/ColorPickerModal.vue#L9): "Use #FF6B6B as the accent colour", with each square's own colour code.
+
 ### [index.html](index.html)
 
 - *new* [page description, also the link preview text (line 8)](index.html#L8): "Luis's hardware and software projects: console boards, embedded firmware, 3D printing and web apps, with build logs and a CV."

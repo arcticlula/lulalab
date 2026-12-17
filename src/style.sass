@@ -51,6 +51,12 @@
   --n-text-color: #007cff !important
   text-decoration: none
 
+// keyboard focus in the accent colour; beats Naive's own outline: none on its buttons
+a:focus-visible, button:focus-visible
+  outline: 2px solid var(--semi-title)
+  outline-offset: 3px
+  border-radius: 4px
+
 
 
 

@@ -3,17 +3,21 @@
     <section class="intro">
       <div class="intro-head">
         <div class="avatar">
-          <picture v-if="!failedAvif">
-            <source srcset="/home/avif/eu.avif" type="image/avif" alt="Esta camisola foi roubada no labirinto :/" />
+          <picture v-if="!failedAvatarAvif">
+            <source :srcset="media.avatarAvif" type="image/avif" />
             <img
-              src="/home/eu.jpg"
-              @error="failedAvif = true"
+              :src="media.avatar"
+              width="2000"
+              height="2337"
+              @error="failedAvatarAvif = true"
               alt="Esta camisola foi roubada no labirinto :/"
             />
           </picture>
           <img
             v-else
-            src="/home/eu.jpg"
+            :src="media.avatar"
+            width="2000"
+            height="2337"
             alt="Esta camisola foi roubada no labirinto :/"
           />
         </div>
@@ -30,16 +34,16 @@
       </n-p>
     </section>
 
-    <section class="shelf favourites">
-      <n-h3 class="shelf-title">Favourite Projects</n-h3>
+    <section v-if="favouriteProjects.length" class="shelf favourites" aria-labelledby="favourites-title">
+      <n-h2 id="favourites-title" class="shelf-title">Favourite Projects</n-h2>
       <div class="cards lead">
         <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" size="lead" />
       </div>
     </section>
 
-    <section class="shelf recent">
-      <n-h3 class="shelf-title">Recent Projects</n-h3>
-      <div class="cards compact">
+    <section class="shelf recent" :aria-labelledby="recentProjects.length ? 'recent-title' : undefined">
+      <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Recent Projects</n-h2>
+      <div v-if="recentProjects.length" class="cards compact">
         <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" size="compact" />
       </div>
       <div class="shelf-actions">
@@ -54,10 +58,11 @@
     </section>
 
     <div class="home-photo">
-      <picture>
-        <source srcset="/home/avif/DSC_0942v2.avif" type="image/avif" />
-        <img src="/home/DSC_0942v2.jpg" alt="My workbench" />
+      <picture v-if="!failedPhotoAvif">
+        <source :srcset="media.benchAvif" type="image/avif" />
+        <img :src="media.bench" width="3000" height="2000" alt="My workbench" @error="failedPhotoAvif = true" />
       </picture>
+      <img v-else :src="media.bench" width="3000" height="2000" alt="My workbench" />
       <router-link v-if="showNotes" to="/ideas" class="bulb" aria-label="Ideas" title="ideas" @click="markIdeasFound">
         <n-icon><Idea /></n-icon>
       </router-link>
@@ -85,7 +90,16 @@ import { useFound } from '../composables/useFound';
 import { showNotes } from '../data/notes';
 import ProjectCard from '../components/ProjectCard.vue';
 
-const failedAvif = ref(false);
+// bound rather than static, so the template compiler leaves these public/ paths alone; relative for the "./" base
+const media = {
+  avatar: 'home/eu.jpg',
+  avatarAvif: 'home/avif/eu.avif',
+  bench: 'home/DSC_0942v2.jpg',
+  benchAvif: 'home/avif/DSC_0942v2.avif',
+};
+
+const failedAvatarAvif = ref(false);
+const failedPhotoAvif = ref(false);
 const router = useRouter();
 const { markFound: markIdeasFound } = useFound('ideas');
 
@@ -128,6 +142,7 @@ const recentProjects = computed(() => onePerCard(
 
 function goToRandomProject() {
   const pool = visibleProjects.value;
+  if (!pool.length) return;
   const randomProject = pool[Math.floor(Math.random() * pool.length)];
   router.push({ name: randomProject.routeName });
 }
@@ -210,6 +225,7 @@ function goToRandomProject() {
 
 .shelf-title
   margin: 0 0 16px
+  font-size: 1.3em
   font-weight: 600
 
 .cards

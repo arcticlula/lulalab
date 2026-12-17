@@ -214,4 +214,16 @@ const router = createRouter({
   }
 });
 
+// After a deploy, a tab still open on the old build asks for page chunks that no longer exist.
+// Reload once onto the page it was going to, which fetches the new build.
+const CHUNK_RELOAD_KEY = 'chunk-reload';
+router.onError((error, to) => {
+  const isChunkError = /dynamically imported module|Importing a module script failed|Loading chunk/i.test(String(error?.message));
+  if (!isChunkError || sessionStorage.getItem(CHUNK_RELOAD_KEY) === to.fullPath) return;
+  sessionStorage.setItem(CHUNK_RELOAD_KEY, to.fullPath);
+  window.location.hash = to.fullPath;
+  window.location.reload();
+});
+router.afterEach(() => sessionStorage.removeItem(CHUNK_RELOAD_KEY));
+
 export default router;
