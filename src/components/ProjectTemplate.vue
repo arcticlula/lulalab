@@ -75,6 +75,7 @@ const statusType = computed(() => {
   switch (status.value) {
     case 'Completed':
       return 'success';
+    case 'Proof of Concept':
     case 'Prototype':
       return 'warning';
     case 'Deprecated':

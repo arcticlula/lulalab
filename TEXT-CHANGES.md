@@ -20,7 +20,8 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 
 ### [projects.ts](src/data/projects.ts)
 
-- *new* tag "Proof of Concept", as you asked on the call, on [Goalie Rotation Timer (line 175)](src/data/projects.ts#L175), [Foosball Goal Counter (line 186)](src/data/projects.ts#L186), [Battery Charger (line 208)](src/data/projects.ts#L208). I picked these three from what their pages say; add or remove it on the others as you see fit.
+- *rewrite* [Plant Sniffer, status (line 144)](src/data/projects.ts#L144): "Completed" → "Proof of Concept", as you asked on the call.
+- *rewrite* [Goalie Rotation Timer, status (line 178)](src/data/projects.ts#L178): "Prototype" → "Proof of Concept", a new status, as you asked on the call.
 
 ### [App.vue](src/App.vue)
 

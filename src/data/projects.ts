@@ -5,7 +5,7 @@ export interface Project {
   date: string;
   keywords: string[];
   description: string;
-  status: 'Permanently Ongoing' | 'Ongoing' | 'Prototype' | 'Completed' | 'Deprecated';
+  status: 'Permanently Ongoing' | 'Ongoing' | 'Proof of Concept' | 'Prototype' | 'Completed' | 'Deprecated';
   src: string;
   srcType: 'image' | 'video';
   routeName: string;
@@ -141,7 +141,7 @@ export const projectData: Project[] = [
     date: '2023-08-30',
     keywords: ['Hardware', 'Software', '3D Modeling', 'Sensors', 'Nature', 'Embedded C++'],
     description: 'A portable soil moisture monitor with calibration and multiple visualization modes, built in one week for an Erasmus+ nature program.',
-    status: 'Completed',
+    status: 'Proof of Concept',
     src: 'plant-sniffer/videos/PXL_20230904_143511372.mp4',
     srcType: 'video',
     routeName: 'plant-sniffer',
@@ -172,10 +172,10 @@ export const projectData: Project[] = [
   {
     name: 'Goalie Rotation Timer',
     date: '2023-12-19',
-    keywords: ['Hardware', 'Software', 'Embedded Systems', 'ESP32', 'Sports', 'Proof of Concept'],
+    keywords: ['Hardware', 'Software', 'Embedded Systems', 'ESP32', 'Sports'],
     description: "A portable, ESP32-based timer with a display and buzzer, prototyped to automate goalie rotation intervals during football games.",
     srcType: 'video',
-    status: 'Prototype',
+    status: 'Proof of Concept',
     src: 'goalie-rotation-timer/videos/cover.mp4',
     routeName: 'goalie-rotation-timer',
     scores: { hardware: 4, software: 2 }
@@ -183,7 +183,7 @@ export const projectData: Project[] = [
   {
     name: 'Foosball Goal Counter',
     date: '2021-04-08',
-    keywords: ['Hardware', 'Software', 'Sensors', 'Sports', '3D Modeling', 'Proof of Concept'],
+    keywords: ['Hardware', 'Software', 'Sensors', 'Sports', '3D Modeling'],
     description: 'An automated foosball goal counter that detects and logs goals using a physical ramp with a sensor assembly, displaying scores in real time.',
     status: 'Prototype',
     src: 'foosball-goal-counter/videos/cover.mp4',
@@ -205,7 +205,7 @@ export const projectData: Project[] = [
   {
     name: 'Battery Charger',
     date: '2024-09-11',
-    keywords: ['Hardware', 'PCB Design', 'Power Management', 'Proof of Concept'],
+    keywords: ['Hardware', 'PCB Design', 'Power Management'],
     description: 'A compact Li-ion charging module designed as a reusable power block for battery powered projects, with integrated charging, protection, and safe USB bypass.',
     status: 'Completed',
     srcType: 'image',
