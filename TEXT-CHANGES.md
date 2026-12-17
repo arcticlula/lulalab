@@ -4,6 +4,12 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 
 **Marks:** *fix* is a typo or casing fix in your text. *rewrite* changes your wording. *new* is text Claude wrote.
 
+## 2026-12-17
+
+### [Home.vue](src/views/Home.vue)
+
+- *rewrite* [page heading (line 20)](src/views/Home.vue#L20): "Welcome!" → "Lulalab". The critique found the site's name nowhere on its home page.
+
 ## 2026-12-16
 
 ### [Projects.vue](src/views/Projects.vue)

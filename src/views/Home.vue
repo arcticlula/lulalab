@@ -17,7 +17,7 @@
             alt="Esta camisola foi roubada no labirinto :/"
           />
         </div>
-        <n-h1>Welcome!</n-h1>
+        <n-h1 class="home-title">Lulalab</n-h1>
       </div>
       <n-p>
         Hey I'm Luis, a web developer and electronics enthusiast. 
@@ -159,8 +159,18 @@ function goToRandomProject() {
   align-items: center
   gap: 24px
   margin-bottom: 24px
-  .n-h1
-    margin: 0
+
+// the site's heading signature (accent colour, complementary wavy underline) at display size
+.intro-head .home-title
+  margin: 0
+  font-size: clamp(2.5rem, 4.6vw, 3.75rem)
+  font-weight: 700
+  line-height: 1.1
+  letter-spacing: -0.02em
+  color: var(--semi-title)
+  text-decoration: var(--semi-title-decoration)
+  text-decoration-thickness: 0.05em
+  text-underline-offset: 0.18em
 
 .avatar
   flex: 0 0 auto

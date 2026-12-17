@@ -49,7 +49,25 @@ const failedAvif = ref(false);
   border: 1px solid rgba(255, 255, 255, 0.08)
   color: inherit
   text-decoration: none
-  transition: border-color 0.25s ease-out
+  transition: border-color 0.3s ease-out
+
+// the picture rests a little dimmed and powers up on hover or focus, like a screen coming on
+.card-media img, .card-media video
+  filter: brightness(0.82) saturate(0.85)
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease-out
+
+.project-card:hover, .project-card:focus-visible
+  border-color: color-mix(in srgb, var(--semi-title) 70%, transparent)
+  .card-media img, .card-media video
+    filter: none
+    transform: scale(1.03)
+
+@media (prefers-reduced-motion: reduce)
+  .project-card, .card-media img, .card-media video
+    transition: none
+  .project-card:hover, .project-card:focus-visible
+    .card-media img, .card-media video
+      transform: none
 
 .card-media
   aspect-ratio: 16 / 10
@@ -62,7 +80,6 @@ const failedAvif = ref(false);
     width: 100%
     height: 100%
     object-fit: cover
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)
 
 .card-body
   display: flex
