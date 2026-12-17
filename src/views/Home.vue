@@ -1,50 +1,51 @@
 <template>
   <div class="home">
     <section class="intro">
-      <div class="intro-head">
-        <div class="avatar">
-          <picture v-if="!failedAvatarAvif">
-            <source :srcset="media.avatarAvif" type="image/avif" />
-            <img
-              :src="media.avatar"
-              width="2000"
-              height="2337"
-              @error="failedAvatarAvif = true"
-              alt="Esta camisola foi roubada no labirinto :/"
-            />
-          </picture>
+      <!-- the page's name for screen readers and search; the intro itself says who this is -->
+      <n-h1 class="visually-hidden">Lulalab</n-h1>
+      <div class="avatar">
+        <picture v-if="!failedAvatarAvif">
+          <source :srcset="media.avatarAvif" type="image/avif" />
           <img
-            v-else
             :src="media.avatar"
             width="2000"
             height="2337"
+            @error="failedAvatarAvif = true"
             alt="Esta camisola foi roubada no labirinto :/"
           />
-        </div>
-        <n-h1 class="home-title">Lulalab</n-h1>
+        </picture>
+        <img
+          v-else
+          :src="media.avatar"
+          width="2000"
+          height="2337"
+          alt="Esta camisola foi roubada no labirinto :/"
+        />
       </div>
-      <n-p>
-        Hey I'm Luis, a web developer and electronics enthusiast.
-        Lately that means taking old consoles and phones apart to see how they tick,
-        then building boards and web apps around what I find.
-      </n-p>
-      <n-p>
-        Feel free to browse my <router-link to="/projects">projects</router-link>
-        or check out my <router-link to="/cv">CV</router-link>.
-      </n-p>
+      <div class="intro-text">
+        <n-p>
+          Hey I'm Luis, a web developer and electronics enthusiast.
+          This website is a showcase of my personal projects, from hardware
+          tinkering to full-stack web applications.
+        </n-p>
+        <n-p>
+          Feel free to browse my <router-link to="/projects">projects</router-link>
+          or check out my <router-link to="/cv">CV</router-link>.
+        </n-p>
+      </div>
     </section>
 
     <section v-if="favouriteProjects.length" class="shelf favourites" aria-labelledby="favourites-title">
       <n-h2 id="favourites-title" class="shelf-title">Favourite Projects</n-h2>
-      <div class="cards lead">
-        <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" size="lead" />
+      <div class="cards">
+        <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" />
       </div>
     </section>
 
     <section class="shelf recent" :aria-labelledby="recentProjects.length ? 'recent-title' : undefined">
       <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Recent Projects</n-h2>
-      <div v-if="recentProjects.length" class="cards compact">
-        <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" size="compact" />
+      <div v-if="recentProjects.length" class="cards">
+        <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" />
       </div>
       <div class="shelf-actions">
         <router-link to="/projects" class="view-all-link">
@@ -149,21 +150,28 @@ function goToRandomProject() {
 </script>
 
 <style scoped lang="sass">
-// spacing: 8 / 16 inside a group, 24 between cards, 64 between groups.
-// Wide: the intro and the bench photo share the first row, the shelves follow.
-// Narrow: one column, and the photo closes the page after the shelves.
+// one column: a short intro, the two shelves, then the bench photo and the footer close the page.
+// Spacing: 8 / 16 inside a group, 20 between cards, 64 between groups.
 .home
   max-width: 1080px
   margin: 0 auto
-  padding: 24px 0 0
-  display: grid
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
-  grid-template-areas: "intro photo" "favourites favourites" "recent recent" "footer footer"
-  column-gap: 48px
+  padding: 40px 0 0
+
+.visually-hidden
+  position: absolute
+  width: 1px
+  height: 1px
+  margin: -1px
+  overflow: hidden
+  clip-path: inset(50%)
+  white-space: nowrap
 
 .intro
-  grid-area: intro
-  align-self: center
+  display: flex
+  align-items: center
+  gap: 24px
+
+.intro-text
   max-width: 65ch
 
   .n-p
@@ -186,28 +194,9 @@ function goToRandomProject() {
     &:hover
       text-decoration-thickness: 2px
 
-.intro-head
-  display: flex
-  align-items: center
-  gap: 24px
-  margin-bottom: 24px
-
-// the site's heading signature (accent colour, complementary wavy underline) at display size
-.intro-head .home-title
-  margin: 0
-  font-size: clamp(2.5rem, 4.6vw, 3.75rem)
-  font-weight: 700
-  line-height: 1.1
-  letter-spacing: -0.02em
-  text-wrap: balance
-  color: var(--semi-title)
-  text-decoration: var(--semi-title-decoration)
-  text-decoration-thickness: 0.05em
-  text-underline-offset: 0.18em
-
 .avatar
   flex: 0 0 auto
-  width: 96px
+  width: 80px
   aspect-ratio: 1
   border-radius: 50%
   overflow: hidden
@@ -223,12 +212,6 @@ function goToRandomProject() {
   container-type: inline-size
   margin-top: 64px
 
-.favourites
-  grid-area: favourites
-
-.recent
-  grid-area: recent
-
 .shelf-title
   margin: 0 0 16px
   font-size: 1.3em
@@ -238,17 +221,11 @@ function goToRandomProject() {
 
 .cards
   display: grid
-  gap: 24px
-
-.cards.lead
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))
-
-.cards.compact
   grid-template-columns: repeat(3, minmax(0, 1fr))
   gap: 20px
 
 @container (max-width: 720px)
-  .cards.compact
+  .cards
     grid-template-columns: minmax(0, 1fr)
     gap: 16px
 
@@ -273,8 +250,7 @@ function goToRandomProject() {
     color: var(--semi-title)
 
 .home-footer
-  grid-area: footer
-  margin-top: 64px
+  margin-top: 48px
   padding: 24px 0 32px
   border-top: 1px solid rgba(255, 255, 255, 0.08)
   color: #a8a8a8
@@ -315,11 +291,12 @@ function goToRandomProject() {
   @media (prefers-reduced-motion: reduce)
     transition: none
 
-// The photo's dark edges don't match the page, so they fade out instead of ending in a box
+// The photo's dark edges don't match the page, so they fade out instead of ending in a box.
+// It keeps its 3:2 shape (the bulb is placed in % of it) and narrows so it is never taller than 65% of the window.
 .home-photo
-  grid-area: photo
-  align-self: center
   position: relative
+  width: min(100%, 65vh * 1.5)
+  margin: 80px auto 0
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent)
   mask-composite: intersect
 
@@ -345,14 +322,6 @@ function goToRandomProject() {
     opacity: 1
     filter: drop-shadow(0 0 6px var(--semi-title))
 
-@media (max-width: 899px)
-  .home
-    grid-template-columns: minmax(0, 1fr)
-    grid-template-areas: "intro" "favourites" "recent" "photo" "footer"
-
-  .home-photo
-    margin-top: 64px
-
 // touch: 44px to hit for the two actions under the shelves
 @media (pointer: coarse)
   .view-all-link, .random-btn
@@ -364,7 +333,14 @@ function goToRandomProject() {
     padding: 16px 0
     font-size: 14px
 
-  .intro .n-p
+  .intro
+    align-items: flex-start
+    gap: 16px
+
+  .avatar
+    width: 56px
+
+  .intro-text .n-p
     font-size: 15px
 
   .shelf
@@ -372,5 +348,6 @@ function goToRandomProject() {
 
   // bleeds past the 16px page margin to the screen edges
   .home-photo
-    margin: 48px -16px 0
+    width: auto
+    margin: 56px -16px 0
 </style>

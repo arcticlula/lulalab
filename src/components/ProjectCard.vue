@@ -3,7 +3,7 @@
   <router-link
     :to="{ name: project.routeName }"
     class="project-card"
-    :class="[size, { favourite: project.favourite }]"
+    :class="{ favourite: project.favourite }"
     :aria-labelledby="`card-${project.routeName}-name`"
     :aria-describedby="`card-${project.routeName}-date card-${project.routeName}-desc`"
   >
@@ -35,11 +35,7 @@ import { useAvif } from '../composables/useAvif';
 import { formatMonthYear } from '../utils/date';
 import type { Project } from '../data/projects';
 
-withDefaults(defineProps<{
-  project: Project;
-  /** lead: a big card with a three-line description; compact: a smaller card that turns into a row in a narrow shelf */
-  size?: 'lead' | 'compact';
-}>(), { size: 'lead' });
+defineProps<{ project: Project }>();
 
 const { deriveAvifPath } = useAvif();
 const failedAvif = ref(false);
@@ -98,11 +94,11 @@ const failedAvif = ref(false);
   display: flex
   flex-direction: column
   gap: 4px
-  padding: 16px 20px 20px
+  padding: 12px 16px 16px
 
 .card-name
   margin: 0
-  font-size: 1.15em
+  font-size: 1em
   line-height: 1.3
   overflow-wrap: anywhere
   text-wrap: balance
@@ -117,29 +113,18 @@ const failedAvif = ref(false);
   line-height: 1.5
   text-wrap: pretty
   display: -webkit-box
-  -webkit-line-clamp: 3
+  -webkit-line-clamp: 2
   -webkit-box-orient: vertical
   overflow: hidden
-
-.lead .card-media
-  aspect-ratio: 16 / 9
-
-.compact
-  .card-body
-    padding: 12px 16px 16px
-  .card-name
-    font-size: 1em
-  .card-desc
-    -webkit-line-clamp: 2
 
 // the same gold wash as a favourite in the projects listing
 .favourite
   background-image: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05) 60%)
   border-color: rgba(212, 175, 55, 0.45)
 
-// a narrow shelf lists compact cards as rows, the picture at the left
+// a narrow shelf lists the cards as rows, the picture at the left
 @container (max-width: 720px)
-  .compact
+  .project-card
     flex-direction: row
     .card-media
       flex: 0 0 38%

@@ -8,13 +8,13 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 
 ### [Home.vue](src/views/Home.vue)
 
-- *rewrite* [page heading (line 24)](src/views/Home.vue#L24): "Welcome!" → "Lulalab". The critique found the site's name nowhere on its home page.
-- *rewrite* [intro, second sentence (line 28)](src/views/Home.vue#L28): "This website is a showcase of my personal projects, from hardware tinkering to full-stack web applications." → "Lately that means taking old consoles and phones apart to see how they tick, then building boards and web apps around what I find." Drawn from the Space Impact (Nokia firmware), PS1 Soundscope (PS1 BIOS) and PS2 Multi-Tappy descriptions. Your first sentence is unchanged.
+- *rewrite* [page heading (line 5)](src/views/Home.vue#L5): "Welcome!" → "Lulalab", for screen readers and search only: the page shows no heading now, the intro opens it.
+- *reverted* [intro, second sentence (line 28)](src/views/Home.vue#L28): briefly "Lately that means taking old consoles and phones apart…", now back to your own "This website is a showcase of my personal projects, from hardware tinkering to full-stack web applications." Nothing to review here.
 - *removed* [intro, coffee sentence (line 33)](src/views/Home.vue#L33): "If something here helped you out or you want to see more content, you can always buy me a coffee ☕" left the intro. The paragraph now ends at "…or check out my CV."
-- *rewrite* [footer, coffee line (line 77)](src/views/Home.vue#L77): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
-- *new* [footer, contact line (line 73)](src/views/Home.vue#L73): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
-- *rewrite* [link under the shelves (line 51)](src/views/Home.vue#L51): "View all →" → "View all projects", with an arrow icon instead of the → character.
-- *rewrite* [random button (line 55)](src/views/Home.vue#L55): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
+- *rewrite* [footer, coffee line (line 78)](src/views/Home.vue#L78): the same sentence, moved to the footer, ending "buy me a coffee." with a cup icon in front of the link instead of the ☕ after it.
+- *new* [footer, contact line (line 74)](src/views/Home.vue#L74): "Say hi at lula.sousa@gmail.com, or find my code on GitHub." The email is the one you chose for the footer; GitHub links to github.com/arcticlula.
+- *rewrite* [link under the shelves (line 52)](src/views/Home.vue#L52): "View all →" → "View all projects", with an arrow icon instead of the → character.
+- *rewrite* [random button (line 56)](src/views/Home.vue#L56): "Pick a Random Project 🎲" → "Pick a Random Project", with a shuffle icon in front instead of the dice emoji.
 
 ### [App.vue](src/App.vue)
 
