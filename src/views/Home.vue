@@ -245,7 +245,6 @@ function goToRandomProject() {
   color: #a8a8a8
   p
     margin: 0
-    max-width: 75ch
     line-height: 1.6
     text-wrap: pretty
   p + p
