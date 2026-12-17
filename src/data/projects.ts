@@ -10,11 +10,11 @@ export interface Project {
   srcType: 'image' | 'video';
   routeName: string;
   /** internal 1-5 rating of how much of the project is each kind of work, never shown on the site.
-   *  The project lists under every listing toggle it has a score for, and the grid orders by the scores of the toggles that are on. */
+   *  The project lists under every listing filter it has a score for, and the grid orders by the scores of the picked filters, after favourites. */
   scores: Partial<Record<Category, number>>;
   /** keeps the entry out of the listings and the home page - the page itself still works if you know the url */
   hidden?: boolean;
-  /** favourite level, 1 and up: any level gives the card a faint gold background, and the grid view lists higher levels first */
+  /** favourite level, 1 and up: any level gives the project a faint gold background and a gold name in the tree sidebar, and the grid view lists higher levels first */
   favourite?: number;
   /** projects sharing a family are versions of each other: they get a version timeline and share one card in the grid view */
   family?: string;
@@ -92,7 +92,6 @@ export const projectData: Project[] = [
     srcType: 'image',
     routeName: 'netscore',
     scores: { hardware: 5, software: 4, printing: 4 },
-    favourite: 1,
     family: 'netscore',
     version: 'V1'
   },
@@ -106,7 +105,6 @@ export const projectData: Project[] = [
     srcType: 'image',
     routeName: 'netscore-v2',
     scores: { hardware: 5, software: 4, printing: 4 },
-    favourite: 1,
     family: 'netscore',
     version: 'V2'
   },
@@ -222,7 +220,8 @@ export const projectData: Project[] = [
     srcType: 'video',
     src: 'dumb-le-door/videos/PXL_20250902_143514640.mp4',
     routeName: 'dumb-le-door',
-    scores: { hardware: 4, software: 4 }
+    scores: { hardware: 4, software: 4 },
+    favourite: 1
   },
   {
     name: 'Better Courts',
@@ -266,7 +265,8 @@ export const projectData: Project[] = [
     srcType: 'video',
     src: 'things/videos/cover.mp4',
     routeName: 'things',
-    scores: { software: 5 }
+    scores: { software: 5 },
+    favourite: 2
   }
 ];
 

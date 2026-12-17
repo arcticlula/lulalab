@@ -3,23 +3,25 @@
     <router-view></router-view>
 
     <div v-if="$route.name === 'projects'" class="toggle-wrapper">
+      <!-- mousedown.prevent: a clicked button keeps no focus outline, which would make an unpicked one look picked -->
       <div class="side-toggles" role="group" aria-label="Show projects">
         <n-button
           v-for="side in sides"
           :key="side.value"
-          :type="sidesOn.includes(side.value) ? 'primary' : 'default'"
-          :aria-pressed="sidesOn.includes(side.value)"
+          :type="pickedSides.includes(side.value) ? 'primary' : 'default'"
+          :aria-pressed="pickedSides.includes(side.value)"
+          @mousedown.prevent
           @click="toggleSide(side.value)"
         >
           {{ side.label }}
         </n-button>
       </div>
       <n-radio-group v-model:value="viewMode" size="medium">
-        <n-radio-button value="tree" title="Tree View">
-          <n-icon size="18" style="vertical-align: middle;"><TreeIcon /></n-icon>
-        </n-radio-button>
         <n-radio-button value="grid" title="Grid View">
           <n-icon size="18" style="vertical-align: middle;"><GridIcon /></n-icon>
+        </n-radio-button>
+        <n-radio-button value="tree" title="Tree View">
+          <n-icon size="18" style="vertical-align: middle;"><TreeIcon /></n-icon>
         </n-radio-button>
       </n-radio-group>
     </div>
@@ -32,6 +34,7 @@
           selectable
           default-expand-all
           :data="treeData"
+          :render-label="renderTreeLabel"
           @update:selected-keys="handleTreeSelect"
         />
       </div>
@@ -223,15 +226,16 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, watch } from 'vue';
+  import { computed, h, ref, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
+  import type { TreeOption } from 'naive-ui';
   import { Grid24Regular as GridIcon, TextBulletListTree24Regular as TreeIcon } from '@vicons/fluent';
 
   import { formatMonthYear } from '../utils/date';
   import { projectData, Project, Category } from '../data/projects';
 
-  type ViewMode = 'tree' | 'grid';
-  const viewMode = ref<ViewMode>((localStorage.getItem('viewMode') as ViewMode) || 'tree');
+  type ViewMode = 'grid' | 'tree';
+  const viewMode = ref<ViewMode>((localStorage.getItem('viewMode') as ViewMode) || 'grid');
 
   watch(viewMode, (newMode) => {
     localStorage.setItem('viewMode', newMode);
@@ -241,6 +245,7 @@
     label: string;
     key: string;
     isLeaf?: boolean;
+    favourite?: boolean;
     children?: TreeProjectOption[];
   }
 
@@ -248,8 +253,8 @@
 
   const activeTags = ref<string[]>([]);
 
-  // Hardware / Software / 3D Printing toggles, all on by default. With some off, ?focus= lists the ones left on
-  // (comma-separated), so a link can open the listing already filtered.
+  // Hardware / Software / 3D Printing filters. With none picked, every project is listed. ?focus= holds the picked
+  // ones (comma-separated), so a link can open the listing already filtered.
   const sides: { value: Category; label: string }[] = [
     { value: 'hardware', label: 'Hardware' },
     { value: 'software', label: 'Software' },
@@ -258,23 +263,20 @@
   const allSides = sides.map(s => s.value);
   const route = useRoute();
   const router = useRouter();
-  const sidesOn = computed<Category[]>(() => {
+  const pickedSides = computed<Category[]>(() => {
     const q = typeof route.query.focus === 'string' ? route.query.focus.split(',') : [];
-    const on = allSides.filter(s => q.includes(s));
-    return on.length ? on : allSides;
+    return allSides.filter(s => q.includes(s));
   });
 
   function toggleSide(side: Category) {
-    const on = sidesOn.value;
-    // the last side left on stays on - with none on there would be nothing to list
-    if (on.length === 1 && on[0] === side) return;
-    const next = allSides.filter(s => s === side ? !on.includes(s) : on.includes(s));
-    router.replace({ query: { ...route.query, focus: next.length < allSides.length ? next.join(',') : undefined } });
+    const picked = pickedSides.value;
+    const next = allSides.filter(s => s === side ? !picked.includes(s) : picked.includes(s));
+    router.replace({ query: { ...route.query, focus: next.length ? next.join(',') : undefined } });
   }
 
-  /** sum of the project's scores in the sides that are on */
+  /** sum of the project's scores in the picked sides */
   function sideScore(project: Project) {
-    return sidesOn.value.reduce((sum, side) => sum + (project.scores[side] ?? 0), 0);
+    return pickedSides.value.reduce((sum, side) => sum + (project.scores[side] ?? 0), 0);
   }
 
   const projects = ref<Project[]>(projectData.filter(p => !p.hidden));
@@ -299,7 +301,8 @@
       groups[year].push({
         label: p.name,
         key: p.name,
-        isLeaf: true
+        isLeaf: true,
+        favourite: !!p.favourite
       });
     });
     
@@ -313,6 +316,10 @@
   });
 
 
+
+  function renderTreeLabel({ option }: { option: TreeOption }) {
+    return h('span', { class: { 'favourite-name': option.favourite } }, option.label);
+  }
 
   function handleTreeSelect(keys: Array<string | number>, option: Array<any>) {
     if (keys.length > 0) {
@@ -334,7 +341,7 @@
 
   const filteredProjects = computed(() => {
     return sortedProjects.value.filter(project =>
-      sideScore(project) > 0 &&
+      (!pickedSides.value.length || sideScore(project) > 0) &&
       activeTags.value.every(tag => project.keywords.includes(tag))
     );
   });
@@ -360,8 +367,8 @@
   /** the routeName picked on each group card, by card key */
   const pickedVersion = ref<Record<string, string>>({});
 
-  // A family or group shares one grid card, at its newest member's place. With some sides off, the grid lists the
-  // highest scores in the sides left on first. Then higher favourite levels; ties keep the date order (sort is stable).
+  // A family or group shares one grid card, at its newest member's place. Higher favourite levels come first, then
+  // the highest scores in the picked sides (all 0 with none picked); ties keep the date order (sort is stable).
   // A card ranks by its best member.
   const gridCards = computed<GridCard[]>(() => {
     const byKey = new Map<string, Project[]>();
@@ -373,7 +380,6 @@
       else byKey.set(key, [p]);
     }
 
-    const byScore = sidesOn.value.length < allSides.length;
     const cards = [...byKey].map(([key, newestFirst]) => {
       // a pick that the filters hide falls back to the lead; reduce keeps the earlier, newer member on a tie
       const lead = newestFirst.reduce((best, p) => (p.favourite ?? 0) > (best.favourite ?? 0) ? p : best);
@@ -386,7 +392,7 @@
         score: Math.max(...newestFirst.map(sideScore)),
       };
     });
-    cards.sort((a, b) => (byScore ? b.score - a.score : 0) || b.favourite - a.favourite);
+    cards.sort((a, b) => b.favourite - a.favourite || b.score - a.score);
     return cards;
   });
 
@@ -442,7 +448,7 @@ a
   position: relative
   z-index: 10
 
-// separate buttons, not a segmented control: each side switches on and off by itself
+// separate buttons, not a segmented control: each side is picked and unpicked by itself
 .side-toggles
   display: flex
   gap: 6px
@@ -589,19 +595,32 @@ a
 .project-footer
   margin-top: 16px
 
-// faint gold wash for favourite projects, strongest at the top left
-.favourite
-  background-image: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05) 60%)
-  border: 1px solid rgba(212, 175, 55, 0.45)
-  border-radius: 12px
+// gold names for favourites in the sidebar. :deep reaches the labels, which n-tree renders
+.tree-sidebar :deep(.favourite-name)
+  color: #e6c04a
 
+// faint gold wash for favourite projects, strongest at the top left
+$favourite-wash: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05) 60%)
+
+.card.favourite
+  background-image: $favourite-wash
+  border: 1px solid rgba(212, 175, 55, 0.45)
+
+// in the tree view the wash reaches past the content and fades out, so a favourite lines up with the other projects
 .project-details.favourite
-  padding: 16px 20px
+  position: relative
+  isolation: isolate
+  &::before
+    content: ''
+    position: absolute
+    inset: -8px -24px
+    z-index: -1
+    background-image: $favourite-wash
+    mask-image: linear-gradient(to right, transparent, #000 24px calc(100% - 24px), transparent), linear-gradient(to bottom, transparent, #000 24px calc(100% - 24px), transparent)
+    mask-composite: intersect
   // the gold wash lifts the background, so the date needs more opacity to keep 4.5:1
   .post-date
     opacity: 0.85
-  &:last-child
-    border: 1px solid rgba(212, 175, 55, 0.45)
 
 .empty-selection
   display: flex
