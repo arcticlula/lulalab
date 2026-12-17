@@ -18,6 +18,10 @@ Every change Claude makes to the site's wording: your prose, captions, alt text,
 - *removed* [link under the shelves (line 51)](src/views/Home.vue#L51): "View all →" (briefly "View all projects") is gone, as you asked on the call: the intro's "projects" link already goes to the list. "Pick a Random Project" is now alone under the shelves, centred.
 - *reverted* [random button (line 53)](src/views/Home.vue#L53): briefly had a shuffle icon instead of the dice, now back to your own "Pick a Random Project 🎲". Nothing to review here.
 
+### [projects.ts](src/data/projects.ts)
+
+- *new* tag "Proof of Concept", as you asked on the call, on [Goalie Rotation Timer (line 175)](src/data/projects.ts#L175), [Foosball Goal Counter (line 186)](src/data/projects.ts#L186), [Battery Charger (line 208)](src/data/projects.ts#L208). I picked these three from what their pages say; add or remove it on the others as you see fit.
+
 ### [App.vue](src/App.vue)
 
 - *new* [colour button, screen-reader label and tooltip (line 40)](src/App.vue#L40): "Change the accent colour". The button was an unlabeled icon.

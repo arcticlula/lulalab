@@ -172,7 +172,7 @@ export const projectData: Project[] = [
   {
     name: 'Goalie Rotation Timer',
     date: '2023-12-19',
-    keywords: ['Hardware', 'Software', 'Embedded Systems', 'ESP32', 'Sports'],
+    keywords: ['Hardware', 'Software', 'Embedded Systems', 'ESP32', 'Sports', 'Proof of Concept'],
     description: "A portable, ESP32-based timer with a display and buzzer, prototyped to automate goalie rotation intervals during football games.",
     srcType: 'video',
     status: 'Prototype',
@@ -183,7 +183,7 @@ export const projectData: Project[] = [
   {
     name: 'Foosball Goal Counter',
     date: '2021-04-08',
-    keywords: ['Hardware', 'Software', 'Sensors', 'Sports', '3D Modeling'],
+    keywords: ['Hardware', 'Software', 'Sensors', 'Sports', '3D Modeling', 'Proof of Concept'],
     description: 'An automated foosball goal counter that detects and logs goals using a physical ramp with a sensor assembly, displaying scores in real time.',
     status: 'Prototype',
     src: 'foosball-goal-counter/videos/cover.mp4',
@@ -205,7 +205,7 @@ export const projectData: Project[] = [
   {
     name: 'Battery Charger',
     date: '2024-09-11',
-    keywords: ['Hardware', 'PCB Design', 'Power Management'],
+    keywords: ['Hardware', 'PCB Design', 'Power Management', 'Proof of Concept'],
     description: 'A compact Li-ion charging module designed as a reusable power block for battery powered projects, with integrated charging, protection, and safe USB bypass.',
     status: 'Completed',
     srcType: 'image',
