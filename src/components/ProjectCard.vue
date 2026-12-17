@@ -105,6 +105,7 @@ const failedAvif = ref(false);
   font-size: 1.15em
   line-height: 1.3
   overflow-wrap: anywhere
+  text-wrap: balance
 
 .card-date
   font-size: 0.9em
@@ -113,6 +114,8 @@ const failedAvif = ref(false);
 .card-desc
   margin: 8px 0 0
   color: #cecece
+  line-height: 1.5
+  text-wrap: pretty
   display: -webkit-box
   -webkit-line-clamp: 3
   -webkit-box-orient: vertical

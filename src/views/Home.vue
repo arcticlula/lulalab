@@ -168,7 +168,9 @@ function goToRandomProject() {
 
   .n-p
     font-size: 1.1em
+    line-height: 1.6
     text-align: left
+    text-wrap: pretty
     hyphens: manual
     &:last-child
       margin-bottom: 0
@@ -194,6 +196,7 @@ function goToRandomProject() {
   font-weight: 700
   line-height: 1.1
   letter-spacing: -0.02em
+  text-wrap: balance
   color: var(--semi-title)
   text-decoration: var(--semi-title-decoration)
   text-decoration-thickness: 0.05em
@@ -227,6 +230,8 @@ function goToRandomProject() {
   margin: 0 0 16px
   font-size: 1.3em
   font-weight: 600
+  line-height: 1.3
+  text-wrap: balance
 
 .cards
   display: grid
@@ -272,6 +277,8 @@ function goToRandomProject() {
   p
     margin: 0
     max-width: 75ch
+    line-height: 1.6
+    text-wrap: pretty
   p + p
     margin-top: 8px
   a

@@ -100,7 +100,7 @@ const pickedOverrides = ref<GlobalThemeOverrides>({
   common: {
     ...defaultOverrides.common,
     lineHeight: '1.3',
-    fontFamily: 'monospace',
+    fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace',
     bodyColor: '#101014',
   },
 })
