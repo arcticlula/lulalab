@@ -37,14 +37,14 @@
     <div class="workbench">
       <div class="shelves">
         <section v-if="favouriteProjects.length" class="shelf favourites" aria-labelledby="favourites-title">
-          <n-h2 id="favourites-title" class="shelf-title">Favourite Projects</n-h2>
+          <n-h2 id="favourites-title" class="shelf-title">Some of My Favourite Projects</n-h2>
           <div class="cards">
             <ProjectCard v-for="project in favouriteProjects" :key="project.routeName" :project="project" />
           </div>
         </section>
 
         <section class="shelf recent" :aria-labelledby="recentProjects.length ? 'recent-title' : undefined">
-          <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Recent Projects</n-h2>
+          <n-h2 v-if="recentProjects.length" id="recent-title" class="shelf-title">Most Recent Projects</n-h2>
           <div v-if="recentProjects.length" class="cards">
             <ProjectCard v-for="project in recentProjects" :key="project.routeName" :project="project" />
           </div>
@@ -197,10 +197,10 @@ function goToRandomProject() {
 
 // The bench photo lies behind the shelves: the cards cover its dark upper part (the parts bins)
 // and the bench shows below them. The photo is 3:2 and as wide as the page, so the room left
-// under the shelves for its lower 42% is 0.42 / 1.5 = 28% of the width.
+// under the shelves for its lower 30% is 0.3 / 1.5 = 20% of the width.
 .workbench
   position: relative
-  padding-bottom: 28%
+  padding-bottom: 20%
   // a dark glass fill, so card text stays readable over the photo
   --card-bg: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)), color-mix(in srgb, var(--background-color) 82%, transparent)
   --card-backdrop: blur(6px)
